@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CodeLearn Hub - Rust Programming</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif; background:linear-gradient(#cccbda,#409b44,#faf9f9);}
+button{font-family:Arial,sans-serif;cursor:pointer}
+
+header{
+background:linear-gradient(135deg,#460298,#41a850);
+color:white;padding:18px 5%;display:flex;
+justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:15px;
+box-shadow:0 3px 15px rgba(79,70,229,.25)
+}
+
+.logo{font-size:25px;font-weight:bold}
+
+nav{display:flex;gap:7px;flex-wrap:wrap}
+
+nav button,.second-btn{
+border:0;background:white;color:#4f46e5;
+padding:9px 14px;border-radius:7px;font-size:14px;
+transition:.2s
+}
+
+nav button:hover,.second-btn:hover{
+background:#eef2ff;
+transform:translateY(-2px)
+}
+
+.page{
+display:none;
+max-width:1000px;
+margin:auto;
+padding:45px 20px;
+min-height:85vh
+}
+
+.page.active{display:block}
+
+.home-wrapper{position:relative;overflow:hidden}
+
+.home-wrapper:before,.home-wrapper:after{
+content:"";
+position:absolute;
+border-radius:50%;
+z-index:-1
+}
+
+.home-wrapper:before{
+width:220px;
+height:220px;
+background:#ddd6fe;
+top:20px;
+left:-120px
+}
+
+.home-wrapper:after{
+width:180px;
+height:180px;
+background:#c7d2fe;
+right:-100px;
+top:150px
+}
+
+.hero{
+text-align:center;
+padding:65px 25px 55px;
+background:linear-gradient(135deg,#848de0,#f1f1fc,#39973e);
+border-radius:20px;
+margin-bottom:35px;
+box-shadow:0 8px 30px rgba(79,70,229,.1);
+border:1px solid #e0e7ff
+}
+
+.hero-icon{
+font-size:70px;
+width:110px;
+height:110px;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0 auto 20px;
+background:white;
+border-radius:25px;
+box-shadow:0 8px 25px rgba(79,70,229,.15)
+}
+
+.hero h1{
+font-size:46px;
+color:#4f46e5;
+margin-bottom:12px
+}
+
+.hero h2{
+font-size:22px;
+color:#374151;
+margin-bottom:20px
+}
+
+.hero p{
+max-width:650px;
+margin:auto;
+line-height:1.8;
+font-size:18px;
+color:#4b5563
+}
+
+.home-badges{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-top:25px
+}
+
+.badge{
+background:white;
+color:#4f46e5;
+padding:8px 14px;
+border-radius:30px;
+font-size:14px;
+border:1px solid #ddd6fe
+}
+
+.main-btn{
+background:#4f46e5;
+color:white;
+border:0;
+padding:12px 20px;
+border-radius:7px;
+font-size:16px;
+margin:5px;
+transition:.2s
+}
+
+.main-btn:hover{
+background:#3730a3;
+transform:translateY(-2px);
+box-shadow:0 5px 15px rgba(79,70,229,.25)
+}
+
+.second-btn{
+border:2px solid #4f46e5;
+padding:10px 20px;
+font-size:16px;
+margin:5px
+}
+
+.home-section-title{
+text-align:center;
+margin:35px 0 20px
+}
+
+.home-section-title h2{
+color:#4f46e5;
+margin-bottom:8px
+}
+
+.home-section-title p{color:#6b7280}
+
+.features,.steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px
+}
+
+.feature-card{
+background:white;
+padding:28px 22px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 4px 15px #ddd;
+transition:.2s;
+border:1px solid #eef2f7
+}
+
+.feature-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px #d8dbe3
+}
+
+.feature-card div{
+font-size:42px;
+margin-bottom:12px
+}
+
+.feature-card h3{
+color:#4f46e5;
+margin-bottom:10px
+}
+
+.feature-card p,.step-card p{
+line-height:1.6;
+color:#555
+}
+
+.steps{
+gap:18px;
+margin-top:20px
+}
+
+.step-card{
+background:white;
+padding:22px;
+border-radius:10px;
+border-left:5px solid #4f46e5;
+box-shadow:0 3px 10px #ddd
+}
+
+.step-number{
+display:inline-flex;
+width:35px;
+height:35px;
+align-items:center;
+justify-content:center;
+background:#4f46e5;
+color:white;
+border-radius:50%;
+margin-bottom:10px;
+font-weight:bold
+}
+
+.step-card h3{
+margin-bottom:8px;
+color:#374151
+}
+
+.page-title{
+text-align:center;
+margin-bottom:35px
+}
+
+.page-title h1{
+color:#4f46e5;
+margin-bottom:10px
+}
+
+.page-title p{
+line-height:1.6
+}
+
+.level-title{
+margin:40px 0 20px;
+color:#4f46e5
+}
+
+.lesson-box{
+background:white;
+padding:25px;
+margin:18px 0;
+border-radius:10px;
+box-shadow:0 3px 10px #ddd
+}
+
+.lesson-box h3{
+color:#4f46e5;
+margin-bottom:12px
+}
+
+.lesson-box p{
+line-height:1.7;
+margin-bottom:12px
+}
+
+.mm-subtitle{
+margin-top:18px;
+padding:15px 18px;
+background:#fef3c7;
+color:#78350f;
+border-left:5px solid #f59e0b;
+border-radius:7px;
+line-height:1.9;
+font-size:15px
+}
+
+.mm-subtitle strong{color:#92400e}
+
+pre{
+background:#111827;
+color:#00ff88;
+padding:18px;
+border-radius:7px;
+overflow-x:auto;
+line-height:1.6;
+font-family:Consolas,Monaco,monospace
+}
+
+.final-lesson{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;
+text-align:center;
+padding:40px;
+margin-top:40px;
+border-radius:12px
+}
+
+.final-lesson p{margin:15px 0}
+
+.quiz-container{
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 3px 12px #ddd
+}
+
+.quiz-top{
+display:flex;
+justify-content:space-between;
+margin-bottom:25px;
+font-size:18px
+}
+
+.quiz-container h1{
+color:#4f46e5;
+margin-bottom:25px
+}
+
+.question-box{
+background:#eef2ff;
+padding:25px;
+border-radius:10px;
+margin-bottom:20px
+}
+
+#question{
+white-space:pre-line;
+line-height:1.6
+}
+
+.answer{
+display:block;
+width:100%;
+padding:15px;
+margin:10px 0;
+border:2px solid #ddd;
+background:#f8fafc;
+color:#222;
+border-radius:8px;
+text-align:left;
+font-size:16px;
+transition:.2s
+}
+
+.answer:hover{
+border-color:#4f46e5;
+transform:translateX(3px)
+}
+
+.answer:disabled{cursor:not-allowed}
+
+.correct{
+background:#bbf7d0!important;
+border-color:#16a34a!important;
+color:#166534!important
+}
+
+.wrong{
+background:#fecaca!important;
+border-color:#dc2626!important;
+color:#991b1b!important
+}
+
+#result{
+font-size:18px;
+font-weight:bold;
+min-height:25px;
+margin-top:15px
+}
+
+.progress-container{text-align:center}
+
+.progress-container>h1{color:#4f46e5}
+
+.progress-card{
+max-width:600px;
+margin:30px auto;
+padding:40px;
+background:white;
+border-radius:12px;
+box-shadow:0 3px 12px #ddd
+}
+
+.big-score{
+font-size:40px;
+color:#4f46e5;
+margin:20px
+}
+
+.current-level{
+font-size:25px;
+color:#16a34a;
+margin:20px
+}
+
+.progress-bar{
+width:100%;
+height:22px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin:25px 0 10px
+}
+
+#progressBar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#4f46e5,#7c3aed);
+transition:.5s
+}
+
+.reset-btn{
+background:#dc2626;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:7px;
+margin:5px
+}
+
+.reset-btn:hover{background:#b91c1c}
+
+footer{
+text-align:center;
+background:#111827;
+color:white;
+padding:25px 15px;
+margin-top:30px;
+line-height:1.7
+}
+
+@media(max-width:700px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+nav{justify-content:center}
+nav button{padding:8px 10px;font-size:13px}
+.page{padding:30px 15px}
+.hero{padding:45px 18px}
+.hero h1{font-size:35px}
+.hero h2{font-size:19px}
+.hero p{font-size:16px}
+.features,.steps{grid-template-columns:1fr}
+.quiz-container{padding:20px}
+.lesson-box{padding:18px}
+pre{font-size:13px}
+.mm-subtitle{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚀 CodeLearn Hub</div>
+
+<nav>
+<button onclick ="window.location.href='index.html'">🤖 Back Main Page</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('lessons')">📚 Lessons</button>
+<button onclick="startQuiz()">🧩 Puzzle</button>
+<button onclick="showPage('progressPage')">🏆 Progress</button>
+</nav>
+</header>
+
+<section id="home" class="page active">
+
+<div class="home-wrapper">
+
+<div class="hero">
+
+<div class="hero-icon">💻</div>
+
+<h1>Learn Rust Programming</h1>
+
+<h2>Learn • Practice • Play • Level Up</h2>
+
+<p>
+Rust Programming ကို အခြေခံကနေ တစ်ဆင့်ချင်းလေ့လာပြီး
+Puzzle တွေဖြေကာ XP ရယူပါ။ Beginner အတွက် လွယ်ကူပြီး
+နားလည်ရလွယ်အောင် ပြုလုပ်ထားပါတယ်။
+</p>
+
+<div class="home-badges">
+<span class="badge">📚 Beginner Friendly</span>
+<span class="badge">💻 Rust</span>
+<span class="badge">🧩 Practice</span>
+<span class="badge">🏆 XP System</span>
+</div>
+
+<div style="margin-top:30px">
+
+<button class="main-btn" onclick="showPage('lessons')">
+📚 Start Learning
+</button>
+
+<button class="second-btn" onclick="startQuiz()">
+🧩 Play Puzzle
+</button>
+
+</div>
+
+</div>
+
+<div class="home-section-title">
+<h2>🚀 What You Can Do</h2>
+<p>CodeLearn Hub နဲ့ Programming ကို လေ့လာ၊ လေ့ကျင့်ပြီး တိုးတက်အောင်လုပ်ပါ။</p>
+</div>
+
+<div class="features">
+
+<div class="feature-card">
+<div>📚</div>
+<h3>Learn</h3>
+<p>Rust ကို Basic ကနေ Intermediate အထိ step by step လေ့လာနိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🧩</div>
+<h3>Practice</h3>
+<p>Programming Puzzle တွေကို ဖြေဆိုပြီး ကိုယ်တိုင် စမ်းသပ်လေ့ကျင့်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🏆</div>
+<h3>Level Up</h3>
+<p>Quiz ဖြေပြီး XP ရယူကာ Beginner ကနေ Expert အထိ တက်နိုင်ပါတယ်။</p>
+</div>
+
+</div>
+
+<div class="home-section-title">
+<h2>🎯 How It Works</h2>
+<p>အောက်ပါအဆင့် ၃ ဆင့်နဲ့ စတင်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="steps">
+
+<div class="step-card">
+<div class="step-number">1</div>
+<h3>📖 Learn</h3>
+<p>Lessons ထဲက Rust အခြေခံတွေကို လေ့လာပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">2</div>
+<h3>🧩 Practice</h3>
+<p>Puzzle တွေဖြေပြီး ကိုယ်သိထားတာတွေကို စမ်းသပ်ပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">3</div>
+<h3>🏆 Level Up</h3>
+<p>XP ရယူပြီး Programming Level ကို မြှင့်တင်ပါ။</p>
+</div>
+
+</div>
+
+<div class="final-lesson">
+
+<h2>🚀 Start Your Coding Journey</h2>
+
+<p>Programming ကို ဒီနေ့ကစပြီး လေ့လာလိုက်ပါ။</p>
+
+<button class="main-btn" onclick="showPage('lessons')">
+📚 Explore Lessons
+</button>
+
+</div>
+
+</div>
+</section>
+
+<section id="lessons" class="page">
+
+<div class="page-title">
+
+<h1>📚 Rust Learning Center</h1>
+
+<p>Beginner ကနေ Intermediate အထိ Rust ကို လေ့လာပါ။</p>
+
+</div>
+
+<div id="lessonContent"></div>
+
+<div class="final-lesson">
+
+<h2>🏆 Ready for the Puzzle?</h2>
+
+<p>Lessons တွေကို လေ့လာပြီးပြီဆိုရင် Programming Puzzle ကိုဖြေပြီး XP ရယူပါ။</p>
+
+<button class="main-btn" onclick="startQuiz()">
+🧩 Start Puzzle
+</button>
+
+</div>
+
+</section>
+
+<section id="quiz" class="page">
+
+<div class="quiz-container">
+
+<div class="quiz-top">
+
+<span>
+Question <b id="questionNumber">1</b> /
+<b id="totalQuestions">10</b>
+</span>
+
+<span>
+⭐ <b id="quizScore">0</b>
+</span>
+
+</div>
+
+<h1>🧩 Programming Puzzle</h1>
+
+<div class="question-box">
+
+<h2 id="question">Question</h2>
+
+</div>
+
+<div id="answers"></div>
+
+<p id="result"></p>
+
+<button id="nextButton"
+class="main-btn"
+onclick="nextQuestion()"
+style="display:none">
+
+Next Question →
+
+</button>
+
+</div>
+</section>
+
+<section id="progressPage" class="page">
+
+<div class="progress-container">
+
+<h1>🏆 Your Progress</h1>
+
+<div class="progress-card">
+
+<div class="big-score">
+⭐ <span id="score">0</span> XP
+</div>
+
+<div class="current-level">
+Level: <b id="level">Beginner</b>
+</div>
+
+<div class="progress-bar">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText">0 / 100 XP</p>
+
+<button class="main-btn" onclick="startQuiz()">
+🧩 Earn More XP
+</button>
+
+<button class="reset-btn" onclick="resetScore()">
+Reset Score
+</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+
+<p>🚀 <strong>CodeQuest</strong></p>
+
+<p>Learn • Practice • Play • Level Up</p>
+
+</footer>
+
+<script>
+const lessons=[
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"1. What is Rust?",
+code:`fn main() {
+    println!("Hello, Rust!");
+}`,
+text:"Rust ဆိုတာ performance, safety နဲ့ reliability ကို အလေးထားတဲ့ programming language တစ်ခုဖြစ်ပါတယ်။ System programming နဲ့ application development တွေမှာ အသုံးများပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"2. Variables",
+code:`let name = "Mg Mg";
+let age = 20;`,
+text:"Rust မှာ variable တစ်ခုဖန်တီးဖို့ let ကို အသုံးပြုပါတယ်။ ပုံမှန်အားဖြင့် variable တွေက immutable ဖြစ်ပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"3. Mutable Variables",
+code:`let mut age = 20;
+age = 21;`,
+text:"တန်ဖိုးပြောင်းနိုင်တဲ့ variable လိုအပ်ရင် let mut ကို အသုံးပြုပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"4. Constants",
+code:`const MAX_SCORE: i32 = 100;`,
+text:"Constant ဆိုတာ program တစ်ခုလုံးမှာ တန်ဖိုးမပြောင်းဘဲ အသုံးပြုမယ့် data ဖြစ်ပါတယ်။ const ကို အသုံးပြုပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"5. Data Types",
+code:`let age: i32 = 20;
+let price: f64 = 10.5;
+let active: bool = true;`,
+text:"Rust မှာ integer, floating point, boolean နဲ့ အခြား data types များစွာရှိပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"6. Strings",
+code:`let name = String::from("Mg Mg");
+println!("{}", name);`,
+text:"Rust မှာ String နဲ့ &str ဆိုပြီး string data ကို ကိုင်တွယ်နိုင်တဲ့ပုံစံတွေ ရှိပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"7. Operators",
+code:`let a = 10;
+let b = 5;
+
+println!("{}", a + b);
+println!("{}", a - b);
+println!("{}", a * b);
+println!("{}", a / b);`,
+text:"+၊ -၊ *၊ / စတဲ့ operators တွေကို arithmetic calculation တွေအတွက် အသုံးပြုနိုင်ပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"8. Comparison Operators",
+code:`let age = 20;
+
+println!("{}", age > 18);
+println!("{}", age == 20);
+println!("{}", age != 10);`,
+text:"Comparison operators တွေက တန်ဖိုးတွေကို နှိုင်းယှဉ်ပြီး true သို့မဟုတ် false ပြန်ပေးပါတယ်။"
+},
+{
+level:"🟢 Level 1 - Rust Basics",
+title:"9. Boolean",
+code:`let student = true;
+
+if student {
+    println!("Student");
+}`,
+text:"Boolean data type မှာ true နဲ့ false ဆိုတဲ့ တန်ဖိုးနှစ်မျိုးရှိပါတယ်။"
+},
+
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"10. If Statement",
+code:`let age = 20;
+
+if age >= 18 {
+    println!("Adult");
+}`,
+text:"Condition တစ်ခုမှန်တဲ့အခါ code တစ်ပိုင်းကို run ချင်ရင် if ကို အသုံးပြုပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"11. If Else",
+code:`let age = 15;
+
+if age >= 18 {
+    println!("Adult");
+} else {
+    println!("Child");
+}`,
+text:"Condition မှန်တဲ့အခါနဲ့ မမှန်တဲ့အခါ code မတူတာတွေ run ချင်ရင် if else ကို အသုံးပြုပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"12. Else If",
+code:`let mark = 75;
+
+if mark >= 80 {
+    println!("A");
+} else if mark >= 60 {
+    println!("B");
+} else {
+    println!("C");
+}`,
+text:"Condition တစ်ခုထက်ပိုပြီး စစ်ချင်ရင် else if ကို အသုံးပြုနိုင်ပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"13. Match",
+code:`let number = 2;
+
+match number {
+    1 => println!("One"),
+    2 => println!("Two"),
+    _ => println!("Other"),
+}`,
+text:"Rust ရဲ့ match ကို value အမျိုးမျိုးအပေါ်မူတည်ပြီး သင့်တော်တဲ့ code ကို run ဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"14. Functions",
+code:`fn hello() {
+    println!("Hello Rust");
+}
+
+hello();`,
+text:"Function ဆိုတာ code တွေကို စုစည်းပြီး လိုအပ်တဲ့အချိန်မှာ ပြန်ခေါ်သုံးနိုင်အောင် ပြုလုပ်ထားတာ ဖြစ်ပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"15. Function Parameters",
+code:`fn greet(name: &str) {
+    println!("Hello {}", name);
+}
+
+greet("Mg Mg");`,
+text:"Function ထဲကို data ထည့်ပေးဖို့ parameter ကို အသုံးပြုပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"16. Return Value",
+code:`fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+let result = add(10, 20);`,
+text:"Function ကနေ result ပြန်ပေးချင်ရင် return value ကို အသုံးပြုနိုင်ပါတယ်။ Rust မှာ နောက်ဆုံး expression က implicit return ဖြစ်နိုင်ပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"17. For Loop",
+code:`for i in 1..=5 {
+    println!("{}", i);
+}`,
+text:"For loop ကို value အစုအဝေးတစ်ခုကို iterate လုပ်ဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟡 Level 2 - Control & Functions",
+title:"18. While Loop",
+code:`let mut i = 1;
+
+while i <= 5 {
+    println!("{}", i);
+    i += 1;
+}`,
+text:"Condition မှန်နေသရွေ့ code ကို ထပ်ခါထပ်ခါ run ချင်ရင် while loop ကို အသုံးပြုပါတယ်။"
+},
+
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"19. Arrays",
+code:`let numbers = [10, 20, 30, 40];
+
+println!("{}", numbers[0]);`,
+text:"Array ဆိုတာ တူညီတဲ့ data type တွေကို fixed size နဲ့ စုစည်းထားတဲ့ collection ဖြစ်ပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"20. Tuples",
+code:`let person = ("Mg Mg", 20);
+
+println!("{}", person.0);
+println!("{}", person.1);`,
+text:"Tuple က data type မတူတာတွေကို တစ်စုတစ်စည်းထဲမှာ သိမ်းနိုင်ပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"21. Vectors",
+code:`let mut fruits = Vec::new();
+
+fruits.push("Apple");
+fruits.push("Banana");
+
+println!("{:?}", fruits);`,
+text:"Vector က dynamic size ရှိတဲ့ collection ဖြစ်ပြီး item တွေ ထည့်ခြင်း၊ ဖယ်ခြင်းတွေ ပြုလုပ်နိုင်ပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"22. Vector Index",
+code:`let fruits = vec!["Apple", "Banana", "Orange"];
+
+println!("{}", fruits[0]);
+println!("{}", fruits[1]);`,
+text:"Vector ရဲ့ item တွေကို index နဲ့ access လုပ်နိုင်ပါတယ်။ Index က 0 ကနေ စပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"23. Ownership",
+code:`let name = String::from("Rust");
+let another = name;`,
+text:"Ownership က Rust ရဲ့ အရေးကြီးတဲ့ concept တစ်ခုဖြစ်ပြီး memory ကို safe ဖြစ်အောင် စီမံပေးပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"24. Borrowing",
+code:`fn show_name(name: &String) {
+    println!("{}", name);
+}
+
+let name = String::from("Rust");
+show_name(&name);`,
+text:"Borrowing က ownership ကို မလွှဲပြောင်းဘဲ reference နဲ့ data ကို အသုံးပြုနိုင်စေပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"25. References",
+code:`let name = String::from("Rust");
+let reference = &name;
+
+println!("{}", reference);`,
+text:"Reference ကို & နဲ့ ဖန်တီးနိုင်ပြီး မူရင်း data ကို မပိုင်ဆိုင်ဘဲ access လုပ်နိုင်ပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"26. Structs",
+code:`struct Student {
+    name: String,
+    age: i32,
+}
+
+let student = Student {
+    name: String::from("Mg Mg"),
+    age: 20,
+};`,
+text:"Struct ကို related data တွေကို ကိုယ်ပိုင် data type တစ်ခုအဖြစ် စုစည်းဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🔵 Level 3 - Collections & Ownership",
+title:"27. Struct Methods",
+code:`struct Student {
+    name: String,
+}
+
+impl Student {
+    fn hello(&self) {
+        println!("Hello {}", self.name);
+    }
+}`,
+text:"impl ထဲမှာ struct နဲ့ သက်ဆိုင်တဲ့ methods တွေကို ရေးနိုင်ပါတယ်။"
+},
+
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"28. Enums",
+code:`enum Direction {
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+let direction = Direction::Up;`,
+text:"Enum က value တစ်ခုအတွက် ဖြစ်နိုင်တဲ့ variant အမျိုးမျိုးကို သတ်မှတ်ဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"29. Option",
+code:`let value: Option<i32> = Some(10);
+
+match value {
+    Some(number) => println!("{}", number),
+    None => println!("No value"),
+}`,
+text:"Option က value ရှိနိုင်ခြင်းနဲ့ မရှိနိုင်ခြင်းကို ဖော်ပြဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"30. Result",
+code:`fn divide(a: i32, b: i32) -> Result<i32, String> {
+    if b == 0 {
+        Err(String::from("Cannot divide by zero"))
+    } else {
+        Ok(a / b)
+    }
+}`,
+text:"Result ကို operation အောင်မြင်ခြင်းနဲ့ error ဖြစ်ခြင်းကို ကိုင်တွယ်ဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"31. Error Handling",
+code:`let result = divide(10, 2);
+
+match result {
+    Ok(value) => println!("{}", value),
+    Err(error) => println!("{}", error),
+}`,
+text:"Rust မှာ error တွေကို Result နဲ့ match စတဲ့နည်းလမ်းတွေ အသုံးပြုပြီး စီမံနိုင်ပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"32. Iterators",
+code:`let numbers = vec![1, 2, 3, 4, 5];
+
+for number in numbers.iter() {
+    println!("{}", number);
+}`,
+text:"Iterator က collection ထဲက item တွေကို တစ်ခုချင်းစီ iterate လုပ်ဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"33. Closures",
+code:`let add = |a: i32, b: i32| a + b;
+
+println!("{}", add(5, 3));`,
+text:"Closure က function လို အလုပ်လုပ်တဲ့ anonymous function တစ်မျိုးဖြစ်ပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"34. Generics",
+code:`fn largest<T: PartialOrd + Copy>(a: T, b: T) -> T {
+    if a > b {
+        a
+    } else {
+        b
+    }
+}`,
+text:"Generics ကို data type တစ်မျိုးတည်းနဲ့ မကန့်သတ်ဘဲ reusable code ရေးဖို့ အသုံးပြုပါတယ်။"
+},
+{
+level:"🟣 Level 4 - Advanced Rust",
+title:"35. Traits",
+code:`trait Speak {
+    fn speak(&self);
+}
+
+struct Dog;
+
+impl Speak for Dog {
+    fn speak(&self) {
+        println!("Woof");
+    }
+}`,
+text:"Trait က type တစ်ခုမှာ ဘယ်လို behavior တွေ ရှိရမယ်ဆိုတာ သတ်မှတ်ပေးနိုင်ပါတယ်။"
+},
+{
+level:"🔴 Level 5 - Useful Rust",
+title:"36. Modules",
+code:`mod math {
+    pub fn add(a: i32, b: i32) -> i32 {
+        a + b
+    }
+}
+
+fn main() {
+    println!("{}", math::add(10, 20));
+}`,
+text:"Module ကို Rust program ထဲက code တွေကို အပိုင်းလိုက် စုစည်းပြီး စီမံခန့်ခွဲဖို့ အသုံးပြုပါတယ်။"
+}
+];
+
+function renderLessons(){
+let container=document.getElementById("lessonContent");
+let currentLevel="";
+
+lessons.forEach(lesson=>{
+if(lesson.level!==currentLevel){
+currentLevel=lesson.level;
+let level=document.createElement("h2");
+level.className="level-title";
+level.innerText=lesson.level;
+container.appendChild(level);
+}
+
+let box=document.createElement("div");
+box.className="lesson-box";
+
+let title=document.createElement("h3");
+title.innerText=lesson.title;
+
+let p=document.createElement("p");
+p.innerText=lesson.text;
+
+let pre=document.createElement("pre");
+pre.innerText=lesson.code;
+
+let mm=document.createElement("p");
+mm.className="mm-subtitle";
+mm.innerHTML='🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>'+lesson.text;
+
+box.appendChild(title);
+box.appendChild(pre);
+box.appendChild(mm);
+
+container.appendChild(box);
+});
+}
+
+const questions=[
+{
+question:"Rust ကို အဓိက ဘာအတွက် အသုံးပြုသလဲ?",
+answers:["Performance နဲ့ safety အတွက်","Documents ရေးဖို့ပဲ","Images ဖန်တီးဖို့ပဲ","Database အတွက်ပဲ"],
+correct:0
+},
+{
+question:"Rust မှာ variable ဖန်တီးဖို့ ဘာကိုသုံးသလဲ?",
+answers:["let","var","variable","create"],
+correct:0
+},
+{
+question:"Rust မှာ mutable variable ဖန်တီးဖို့ ဘာကိုသုံးသလဲ?",
+answers:["let mut","mutable","change","var mut"],
+correct:0
+},
+{
+question:"Constant သတ်မှတ်ဖို့ ဘာကိုသုံးသလဲ?",
+answers:["const","constant","fixed","let const"],
+correct:0
+},
+{
+question:"Rust ရဲ့ boolean value တွေက ဘာတွေလဲ?",
+answers:["true / false","yes / no","1 / 0","on / off"],
+correct:0
+},
+{
+question:"String တစ်ခုဖန်တီးဖို့ အောက်ကထဲက ဘယ်ဟာမှန်သလဲ?",
+answers:[
+'String::from("Rust")',
+'String("Rust")',
+'new String("Rust")',
+'string("Rust")'
+],
+correct:0
+},
+{
+question:"Rust မှာ condition စစ်ဖို့ ဘာကိုသုံးသလဲ?",
+answers:["if","check","when","condition"],
+correct:0
+},
+{
+question:"Rust မှာ multiple patterns ကို စစ်ဖို့ ဘာကိုသုံးသလဲ?",
+answers:["match","switch","case","select"],
+correct:0
+},
+{
+question:"Function ကို Rust မှာ ဘယ် keyword နဲ့ရေးသလဲ?",
+answers:["fn","function","func","def"],
+correct:0
+},
+{
+question:"Function parameter မှာ type သတ်မှတ်ရသလား?",
+answers:["Yes","No","Only String","Only Number"],
+correct:0
+},
+{
+question:"Rust မှာ for loop ရဲ့ အသုံးများတဲ့ syntax က ဘာလဲ?",
+answers:[
+"for i in 1..=5",
+"for(i=1;i<=5;i++)",
+"foreach i",
+"loop for i"
+],
+correct:0
+},
+{
+question:"while loop က ဘာအပေါ်မူတည်ပြီး run သလဲ?",
+answers:["Condition","File","Class","Module"],
+correct:0
+},
+{
+question:"Array index က ဘယ်ကနေ စသလဲ?",
+answers:["0","1","-1","2"],
+correct:0
+},
+{
+question:"Vector ကို ဘာအတွက်သုံးသလဲ?",
+answers:[
+"Dynamic collection",
+"Only text",
+"Only numbers",
+"Only functions"
+],
+correct:0
+},
+{
+question:"Vector ထဲ item ထည့်ဖို့ ဘာကိုသုံးသလဲ?",
+answers:["push()","add()","insertEnd()","put()"],
+correct:0
+},
+{
+question:"Rust ရဲ့ ownership က ဘာနဲ့ဆိုင်သလဲ?",
+answers:["Memory management","CSS","HTML","Database"],
+correct:0
+},
+{
+question:"Borrowing reference ကို ဘယ် symbol နဲ့ရေးသလဲ?",
+answers:["&","@","#","$"],
+correct:0
+},
+{
+question:"Struct ကို ဘာအတွက်သုံးသလဲ?",
+answers:[
+"Custom data type",
+"Only loops",
+"Only strings",
+"Only errors"
+],
+correct:0
+},
+{
+question:"Struct methods တွေကို ဘယ် keyword နဲ့ implementation လုပ်သလဲ?",
+answers:["impl","method","struct","function"],
+correct:0
+},
+{
+question:"Enum က ဘာကို ကိုယ်စားပြုသလဲ?",
+answers:[
+"Possible variants",
+"Only integers",
+"Only strings",
+"Only functions"
+],
+correct:0
+},
+{
+question:"Option မှာ ဘယ် variant နှစ်ခုရှိသလဲ?",
+answers:[
+"Some / None",
+"Ok / Err",
+"Yes / No",
+"True / False"
+],
+correct:0
+},
+{
+question:"Result မှာ ဘယ် variant နှစ်ခုရှိသလဲ?",
+answers:[
+"Ok / Err",
+"Some / None",
+"True / False",
+"Good / Bad"
+],
+correct:0
+},
+{
+question:"Error handling အတွက် Rust မှာ ဘာကိုအသုံးများသလဲ?",
+answers:["Result","ErrorOnly","tryOnly","catchOnly"],
+correct:0
+},
+{
+question:"Iterator ကို ဘာအတွက်သုံးသလဲ?",
+answers:[
+"Collection ကို iterate လုပ်ဖို့",
+"Database ဖန်တီးဖို့",
+"HTML ရေးဖို့",
+"CSS ပြင်ဖို့"
+],
+correct:0
+},
+{
+question:"Closure ဆိုတာ ဘာလဲ?",
+answers:[
+"Anonymous function",
+"Database",
+"Struct",
+"Module"
+],
+correct:0
+},
+{
+question:"Generics ရဲ့ အဓိကအကျိုးကျေးဇူးက ဘာလဲ?",
+answers:[
+"Reusable code",
+"Only faster CSS",
+"Only database",
+"Only strings"
+],
+correct:0
+},
+{
+question:"Trait က ဘာကို သတ်မှတ်ပေးနိုင်သလဲ?",
+answers:[
+"Behavior",
+"File size",
+"CSS color",
+"HTML tag"
+],
+correct:0
+},
+{
+question:"Rust module ကို ဘာအတွက်သုံးသလဲ?",
+answers:[
+"Code organization",
+"Only calculations",
+"Only loops",
+"Only strings"
+],
+correct:0
+},
+{
+question:"Rust မှာ main function ကို ဘယ်လိုရေးသလဲ?",
+answers:[
+"fn main()",
+"main function()",
+"function main()",
+"def main()"
+],
+correct:0
+},
+{
+question:"Rust program ရဲ့ output ကို ဘယ် macro နဲ့ print လုပ်နိုင်သလဲ?",
+answers:[
+'println!()',
+'console.log()',
+'print()',
+'echo()'
+],
+correct:0
+},
+{
+question:"Rust မှာ immutable variable ရဲ့ default behavior က ဘာလဲ?",
+answers:[
+"Value မပြောင်းနိုင်ခြင်း",
+"Value အမြဲပြောင်းခြင်း",
+"Variable ဖျက်ခြင်း",
+"Memory ပိတ်ခြင်း"
+],
+correct:0
+},
+{
+question:"Reference ကို အသုံးပြုခြင်းရဲ့ အဓိကအချက်က ဘာလဲ?",
+answers:[
+"Ownership မလွှဲဘဲ data access လုပ်ခြင်း",
+"Data ဖျက်ခြင်း",
+"Program ပိတ်ခြင်း",
+"Variable rename လုပ်ခြင်း"
+],
+correct:0
+},
+{
+question:"Rust မှာ tuple ရဲ့ element ကို ဘယ်လို access လုပ်နိုင်သလဲ?",
+answers:["person.0","person[0]","person->0","person::0"],
+correct:0
+},
+{
+question:"Rust မှာ generic type ကို ဘယ် symbol နဲ့ ရေးလေ့ရှိသလဲ?",
+answers:["<T>","[T]","(T)","{T}"],
+correct:0
+},
+{
+question:"Rust မှာ code ကို module အဖြစ် သတ်မှတ်ဖို့ ဘာကိုသုံးနိုင်သလဲ?",
+answers:["mod","module","package","section"],
+correct:0
+},
+{
+question:"Rust က memory safety ကို အဓိက ဘယ်လိုနည်းလမ်းနဲ့ ထိန်းချုပ်သလဲ?",
+answers:[
+"Ownership and borrowing",
+"Garbage collector only",
+"Manual delete only",
+"Browser"
+],
+correct:0
+}
+];
+
+let currentQuestion=0;
+let quizScore=0;
+let quizQuestions=[];
+
+function showPage(pageName){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+let page=document.getElementById(pageName);
+
+if(page){
+page.classList.add("active");
+}
+
+updateProgress();
+
+window.scrollTo(0,0);
+}
+
+function shuffleArray(array){
+let newArray=[...array];
+
+for(let i=newArray.length-1;i>0;i--){
+let randomIndex=Math.floor(Math.random()*(i+1));
+
+[newArray[i],newArray[randomIndex]]=[
+newArray[randomIndex],
+newArray[i]
+];
+}
+
+return newArray;
+}
+
+function startQuiz(){
+
+currentQuestion=0;
+quizScore=0;
+
+quizQuestions=shuffleArray(questions).slice(0,10);
+
+document.getElementById("totalQuestions").innerText=quizQuestions.length;
+
+showPage("quiz");
+
+loadQuestion();
+}
+
+function loadQuestion(){
+
+let question=quizQuestions[currentQuestion];
+
+document.getElementById("questionNumber").innerText=currentQuestion+1;
+
+document.getElementById("quizScore").innerText=quizScore;
+
+document.getElementById("question").innerText=question.question;
+
+document.getElementById("result").innerText="";
+
+document.getElementById("nextButton").style.display="none";
+
+let answers=document.getElementById("answers");
+
+answers.innerHTML="";
+
+let shuffledAnswers=question.answers.map((answer,index)=>({
+text:answer,
+originalIndex:index
+}));
+
+shuffleArray(shuffledAnswers).forEach(answerData=>{
+
+let button=document.createElement("button");
+
+button.innerText=answerData.text;
+
+button.className="answer";
+
+button.onclick=function(){
+checkAnswer(answerData.originalIndex,button);
+};
+
+answers.appendChild(button);
+
+});
+}
+
+function checkAnswer(selectedAnswer,selectedButton){
+
+let question=quizQuestions[currentQuestion];
+
+let buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(button=>{
+button.disabled=true;
+});
+
+if(selectedAnswer===question.correct){
+
+selectedButton.classList.add("correct");
+
+quizScore+=20;
+
+document.getElementById("result").innerText="🎉 Correct! +20 XP";
+
+}else{
+
+selectedButton.classList.add("wrong");
+
+buttons.forEach(button=>{
+
+if(button.innerText===question.answers[question.correct]){
+button.classList.add("correct");
+}
+
+});
+
+document.getElementById("result").innerText="❌ Wrong Answer!";
+
+}
+
+document.getElementById("quizScore").innerText=quizScore;
+
+document.getElementById("nextButton").style.display="inline-block";
+}
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion<quizQuestions.length){
+
+loadQuestion();
+
+}else{
+
+finishQuiz();
+
+}
+}
+
+function finishQuiz(){
+
+let oldScore=Number(localStorage.getItem("score"))||0;
+
+let newScore=oldScore+quizScore;
+
+localStorage.setItem("score",newScore);
+
+alert("🎉 Quiz Complete!\n\nYou earned "+quizScore+" XP!");
+
+showPage("progressPage");
+}
+
+function getLevel(score){
+
+if(score>=800)return"Expert";
+
+if(score>=500)return"Advanced";
+
+if(score>=250)return"Intermediate";
+
+if(score>=100)return"Novice";
+
+return"Beginner";
+}
+
+function updateProgress(){
+
+let score=Number(localStorage.getItem("score"))||0;
+
+let level=getLevel(score);
+
+document.getElementById("score").innerText=score;
+
+document.getElementById("level").innerText=level;
+
+let progress=score%100;
+
+if(score>=800){
+progress=100;
+}
+
+document.getElementById("progressBar").style.width=progress+"%";
+
+document.getElementById("progressText").innerText=progress+" / 100 XP";
+}
+
+function resetScore(){
+
+if(confirm("Are you sure you want to reset your score?")){
+
+localStorage.removeItem("score");
+
+updateProgress();
+
+alert("Score has been reset!");
+}
+}
+
+renderLessons();
+
+updateProgress();
+</script>
+
+</body>
+</html>

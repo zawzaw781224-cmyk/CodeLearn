@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CodeLearn Hub - CSS Learning</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif; background:linear-gradient(#cccbda,#409b44,#faf9f9);}
+button{font-family:Arial,sans-serif;cursor:pointer}
+
+header{
+background:linear-gradient(135deg,#460298,#41a850);
+color:white;padding:18px 5%;display:flex;
+justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:15px;
+box-shadow:0 3px 15px rgba(79,70,229,.25)
+}
+.logo{font-size:25px;font-weight:bold}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.second-btn{
+border:0;background:white;color:#4f46e5;
+padding:9px 14px;border-radius:7px;font-size:14px;
+transition:.2s
+}
+nav button:hover,.second-btn:hover{background:#eef2ff;transform:translateY(-2px)}
+
+.page{display:none;max-width:1000px;margin:auto;padding:45px 20px;min-height:85vh}
+.page.active{display:block}
+
+.home-wrapper{position:relative;overflow:hidden}
+.home-wrapper:before,.home-wrapper:after{
+content:"";position:absolute;border-radius:50%;z-index:-1
+}
+.home-wrapper:before{
+width:220px;height:220px;background:#ddd6fe;top:20px;left:-120px
+}
+.home-wrapper:after{
+width:180px;height:180px;background:#c7d2fe;right:-100px;top:150px
+}
+
+.hero{
+text-align:center;padding:65px 25px 55px;
+background:linear-gradient(135deg,#848de0,#f1f1fc,#39973e);
+border-radius:20px;margin-bottom:35px;
+box-shadow:0 8px 30px rgba(79,70,229,.1);
+border:1px solid #e0e7ff
+}
+.hero-icon{
+font-size:70px;width:110px;height:110px;display:flex;
+justify-content:center;align-items:center;margin:0 auto 20px;
+background:white;border-radius:25px;
+box-shadow:0 8px 25px rgba(79,70,229,.15)
+}
+.hero h1{font-size:46px;color:#4f46e5;margin-bottom:12px}
+.hero h2{font-size:22px;color:#374151;margin-bottom:20px}
+.hero p{max-width:650px;margin:auto;line-height:1.8;font-size:18px;color:#4b5563}
+
+.home-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.badge{
+background:white;color:#4f46e5;padding:8px 14px;border-radius:30px;
+font-size:14px;border:1px solid #ddd6fe
+}
+
+.main-btn{
+background:#4f46e5;color:white;border:0;padding:12px 20px;
+border-radius:7px;font-size:16px;margin:5px;transition:.2s
+}
+.main-btn:hover{background:#3730a3;transform:translateY(-2px);box-shadow:0 5px 15px rgba(79,70,229,.25)}
+.second-btn{border:2px solid #4f46e5;padding:10px 20px;font-size:16px;margin:5px}
+
+.home-section-title{text-align:center;margin:35px 0 20px}
+.home-section-title h2{color:#4f46e5;margin-bottom:8px}
+.home-section-title p{color:#6b7280}
+
+.features,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{
+background:white;padding:28px 22px;border-radius:12px;text-align:center;
+box-shadow:0 4px 15px #ddd;transition:.2s;border:1px solid #eef2f7
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px #d8dbe3}
+.feature-card div{font-size:42px;margin-bottom:12px}
+.feature-card h3{color:#4f46e5;margin-bottom:10px}
+.feature-card p,.step-card p{line-height:1.6;color:#555}
+
+.steps{gap:18px;margin-top:20px}
+.step-card{
+background:white;padding:22px;border-radius:10px;
+border-left:5px solid #4f46e5;box-shadow:0 3px 10px #ddd
+}
+.step-number{
+display:inline-flex;width:35px;height:35px;align-items:center;
+justify-content:center;background:#4f46e5;color:white;
+border-radius:50%;margin-bottom:10px;font-weight:bold
+}
+.step-card h3{margin-bottom:8px;color:#374151}
+
+.page-title{text-align:center;margin-bottom:35px}
+.page-title h1{color:#4f46e5;margin-bottom:10px}
+.page-title p{line-height:1.6}
+.level-title{margin:40px 0 20px;color:#4f46e5}
+
+.lesson-box{
+background:white;padding:25px;margin:18px 0;border-radius:10px;
+box-shadow:0 3px 10px #ddd
+}
+.lesson-box h3{color:#4f46e5;margin-bottom:12px}
+.lesson-box p{line-height:1.7;margin-bottom:12px}
+.mm-subtitle{
+margin-top:18px;padding:15px 18px;background:#fef3c7;
+color:#78350f;border-left:5px solid #f59e0b;
+border-radius:7px;line-height:1.9;font-size:15px
+}
+.mm-subtitle strong{color:#92400e}
+
+pre{
+background:#111827;color:#00ff88;padding:18px;border-radius:7px;
+overflow-x:auto;line-height:1.6;font-family:Consolas,Monaco,monospace
+}
+
+.final-lesson{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;text-align:center;padding:40px;margin-top:40px;border-radius:12px
+}
+.final-lesson p{margin:15px 0}
+
+.quiz-container{
+background:white;padding:35px;border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.quiz-top{display:flex;justify-content:space-between;margin-bottom:25px;font-size:18px}
+.quiz-container h1{color:#4f46e5;margin-bottom:25px}
+.question-box{background:#eef2ff;padding:25px;border-radius:10px;margin-bottom:20px}
+#question{white-space:pre-line;line-height:1.6}
+.answer{
+display:block;width:100%;padding:15px;margin:10px 0;
+border:2px solid #ddd;background:#f8fafc;color:#222;
+border-radius:8px;text-align:left;font-size:16px;transition:.2s
+}
+.answer:hover{border-color:#4f46e5;transform:translateX(3px)}
+.answer:disabled{cursor:not-allowed}
+.correct{background:#bbf7d0!important;border-color:#16a34a!important;color:#166534!important}
+.wrong{background:#fecaca!important;border-color:#dc2626!important;color:#991b1b!important}
+#result{font-size:18px;font-weight:bold;min-height:25px;margin-top:15px}
+
+.progress-container{text-align:center}
+.progress-container>h1{color:#4f46e5}
+.progress-card{
+max-width:600px;margin:30px auto;padding:40px;background:white;
+border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.big-score{font-size:40px;color:#4f46e5;margin:20px}
+.current-level{font-size:25px;color:#16a34a;margin:20px}
+.progress-bar{
+width:100%;height:22px;background:#ddd;border-radius:20px;
+overflow:hidden;margin:25px 0 10px
+}
+#progressBar{
+height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#7c3aed);
+transition:.5s
+}
+.reset-btn{
+background:#dc2626;color:white;border:0;padding:12px 18px;
+border-radius:7px;margin:5px
+}
+.reset-btn:hover{background:#b91c1c}
+
+footer{
+text-align:center;background:#111827;color:white;padding:25px 15px;
+margin-top:30px;line-height:1.7
+}
+
+@media(max-width:700px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+nav{justify-content:center}
+nav button{padding:8px 10px;font-size:13px}
+.page{padding:30px 15px}
+.hero{padding:45px 18px}
+.hero h1{font-size:35px}
+.hero h2{font-size:19px}
+.hero p{font-size:16px}
+.features,.steps{grid-template-columns:1fr}
+.quiz-container{padding:20px}
+.lesson-box{padding:18px}
+pre{font-size:13px}
+.mm-subtitle{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚀 CodeLearn Hub</div>
+<nav>
+<button onclick ="window.location.href='index.html'">🤖 Back Main Page</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('lessons')">📚 Lessons</button>
+<button onclick="startQuiz()">🧩 Puzzle</button>
+<button onclick="showPage('progressPage')">🏆 Progress</button>
+</nav>
+</header>
+
+<section id="home" class="page active">
+<div class="home-wrapper">
+
+<div class="hero">
+<div class="hero-icon">💻</div>
+<h1>Learn CSS Programming</h1>
+<h2>Learn • Practice • Play • Level Up</h2>
+<p>
+CSS ကို အခြေခံကနေ တစ်ဆင့်ချင်းလေ့လာပြီး
+Puzzle တွေဖြေကာ XP ရယူပါ။ Beginner အတွက် လွယ်ကူပြီး
+နားလည်ရလွယ်အောင် ပြုလုပ်ထားပါတယ်။
+</p>
+
+<div class="home-badges">
+<span class="badge">📚 Beginner Friendly</span>
+<span class="badge">💻 CSS</span>
+<span class="badge">🧩 Practice</span>
+<span class="badge">🏆 XP System</span>
+</div>
+
+<div style="margin-top:30px">
+<button class="main-btn" onclick="showPage('lessons')">📚 Start Learning</button>
+<button class="second-btn" onclick="startQuiz()">🧩 Play Puzzle</button>
+</div>
+</div>
+
+<div class="home-section-title">
+<h2>🚀 What You Can Do</h2>
+<p>CodeLearn Hub နဲ့ CSS ကို လေ့လာ၊ လေ့ကျင့်ပြီး တိုးတက်အောင်လုပ်ပါ။</p>
+</div>
+
+<div class="features">
+
+<div class="feature-card">
+<div>📚</div>
+<h3>Learn</h3>
+<p>CSS ကို Basic ကနေ Intermediate အထိ step by step လေ့လာနိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🧩</div>
+<h3>Practice</h3>
+<p>CSS Puzzle တွေကို ဖြေဆိုပြီး ကိုယ်တိုင် စမ်းသပ်လေ့ကျင့်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🏆</div>
+<h3>Level Up</h3>
+<p>Quiz ဖြေပြီး XP ရယူကာ Beginner ကနေ Expert အထိ တက်နိုင်ပါတယ်။</p>
+</div>
+
+</div>
+
+<div class="home-section-title">
+<h2>🎯 How It Works</h2>
+<p>အောက်ပါအဆင့် ၃ ဆင့်နဲ့ စတင်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="steps">
+
+<div class="step-card">
+<div class="step-number">1</div>
+<h3>📖 Learn</h3>
+<p>Lessons ထဲက CSS အခြေခံတွေကို လေ့လာပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">2</div>
+<h3>🧩 Practice</h3>
+<p>Puzzle တွေဖြေပြီး ကိုယ်သိထားတာတွေကို စမ်းသပ်ပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">3</div>
+<h3>🏆 Level Up</h3>
+<p>XP ရယူပြီး Programming Level ကို မြှင့်တင်ပါ။</p>
+</div>
+
+</div>
+
+<div class="final-lesson">
+<h2>🚀 Start Your Coding Journey</h2>
+<p>Programming ကို ဒီနေ့ကစပြီး လေ့လာလိုက်ပါ။</p>
+<button class="main-btn" onclick="showPage('lessons')">📚 Explore Lessons</button>
+</div>
+
+</div>
+</section>
+
+<section id="lessons" class="page">
+
+<div class="page-title">
+<h1>📚 CSS Learning Center</h1>
+<p>Beginner ကနေ Intermediate အထိ CSS ကို လေ့လာပါ။</p>
+</div>
+
+<h2 class="level-title">🟢 Level 1 - CSS Basics</h2>
+
+<div class="lesson-box">
+<h3>1. What is CSS?</h3>
+<p>CSS ဆိုတာ website တွေရဲ့ design နဲ့ appearance ကို ပြင်ဆင်ပေးတဲ့ styling language ဖြစ်ပါတယ်။</p>
+<pre>HTML = Structure
+CSS  = Design
+JS   = Behavior</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+CSS က website ရဲ့ အရောင်၊ အရွယ်အစား၊ အကွာအဝေးနဲ့ layout တွေကို ထိန်းချုပ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>2. CSS Syntax</h3>
+<pre>p {
+    color: blue;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+CSS syntax မှာ selector နောက်က curly braces ထဲမှာ property နဲ့ value တွေ ရေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>3. Selectors</h3>
+<pre>p {
+    color: red;
+}
+
+h1 {
+    color: blue;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Selector ဆိုတာ ဘယ် HTML element ကို style လုပ်မလဲဆိုတာ ရွေးချယ်ပေးတာ ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>4. Element Selector</h3>
+<pre>h1 {
+    color: purple;
+}
+
+p {
+    font-size: 18px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Element selector က HTML tag name ကို တိုက်ရိုက်အသုံးပြုပြီး style သတ်မှတ်တာ ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>5. Class Selector</h3>
+<pre>.title {
+    color: green;
+}
+
+.box {
+    background: yellow;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Class selector ကို dot နဲ့ စရေးပြီး class name တူတဲ့ element တွေကို style လုပ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>6. ID Selector</h3>
+<pre>#title {
+    color: red;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+ID selector ကို # နဲ့ စရေးပြီး သတ်မှတ်ထားတဲ့ id ရှိတဲ့ element ကို style လုပ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>7. Colors</h3>
+<pre>h1 {
+    color: red;
+}
+
+p {
+    color: #4f46e5;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+CSS မှာ color name၊ HEX၊ RGB စတဲ့ပုံစံတွေနဲ့ အရောင်သတ်မှတ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>8. Background</h3>
+<pre>body {
+    background-color: lightblue;
+}
+
+.box {
+    background: white;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+background property တွေက element ရဲ့ နောက်ခံအရောင်နဲ့ နောက်ခံပုံတွေကို သတ်မှတ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>9. Borders</h3>
+<pre>.box {
+    border: 2px solid blue;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Border က element ရဲ့ အနားသတ်ကို သတ်မှတ်ပေးတာ ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>10. Margin</h3>
+<pre>.box {
+    margin: 20px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Margin က element တစ်ခုနဲ့ အပြင်ဘက်က အခြား element တွေအကြား အကွာအဝေး ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>11. Padding</h3>
+<pre>.box {
+    padding: 20px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Padding က element ရဲ့ content နဲ့ border ကြားက အတွင်းပိုင်းအကွာအဝေး ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>12. Width & Height</h3>
+<pre>.box {
+    width: 300px;
+    height: 200px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+width က အကျယ်၊ height က အမြင့်ကို သတ်မှတ်ပေးပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟡 Level 2 - Text & Box Model</h2>
+
+<div class="lesson-box">
+<h3>13. Box Model</h3>
+<pre>.box {
+    width: 200px;
+    padding: 20px;
+    border: 2px solid black;
+    margin: 10px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Box Model မှာ content၊ padding၊ border နဲ့ margin ဆိုပြီး အဓိကအပိုင်းတွေ ပါပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>14. Text Color</h3>
+<pre>p {
+    color: #4f46e5;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+color property နဲ့ စာသားရဲ့ အရောင်ကို သတ်မှတ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>15. Font Size</h3>
+<pre>h1 {
+    font-size: 40px;
+}
+
+p {
+    font-size: 18px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+font-size က စာသားရဲ့ အရွယ်အစားကို သတ်မှတ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>16. Font Family</h3>
+<pre>body {
+    font-family: Arial, sans-serif;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+font-family က စာသားမှာ အသုံးပြုမယ့် font အမျိုးအစားကို သတ်မှတ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>17. Font Weight</h3>
+<pre>h1 {
+    font-weight: bold;
+}
+
+p {
+    font-weight: 400;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+font-weight က စာသားရဲ့ အထူအပါးကို သတ်မှတ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>18. Text Alignment</h3>
+<pre>h1 {
+    text-align: center;
+}
+
+p {
+    text-align: left;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+text-align နဲ့ စာသားကို ဘယ်၊ ညာ၊ အလယ် စသဖြင့် နေရာချနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>19. Display</h3>
+<pre>.box {
+    display: block;
+}
+
+.item {
+    display: inline;
+}
+
+.card {
+    display: inline-block;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+display property က element တွေကို ဘယ်လိုပုံစံနဲ့ ပြသမလဲဆိုတာ ထိန်းချုပ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>20. Position</h3>
+<pre>.box {
+    position: relative;
+    top: 20px;
+    left: 10px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+position ကို အသုံးပြုပြီး element တွေကို သတ်မှတ်ထားတဲ့နေရာအတိုင်း ရွှေ့နိုင်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔵 Level 3 - Flexbox & Grid</h2>
+
+<div class="lesson-box">
+<h3>21. Flexbox</h3>
+<pre>.container {
+    display: flex;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Flexbox က element တွေကို row သို့မဟုတ် column ပုံစံနဲ့ လွယ်လွယ်ကူကူ layout ချနိုင်အောင် ကူညီပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>22. Flex Direction</h3>
+<pre>.container {
+    display: flex;
+    flex-direction: column;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+flex-direction နဲ့ flex item တွေရဲ့ ဦးတည်ချက်ကို row သို့မဟုတ် column သတ်မှတ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>23. Justify Content</h3>
+<pre>.container {
+    display: flex;
+    justify-content: center;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+justify-content က main axis ပေါ်မှာ item တွေကို နေရာချဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>24. Align Items</h3>
+<pre>.container {
+    display: flex;
+    align-items: center;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+align-items က cross axis ပေါ်မှာ flex item တွေကို နေရာချဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>25. CSS Grid</h3>
+<pre>.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+CSS Grid က row နဲ့ column တွေအသုံးပြုပြီး webpage layout ဖန်တီးနိုင်တဲ့ system ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>26. Grid Columns</h3>
+<pre>.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+grid-template-columns နဲ့ grid ထဲမှာ column ဘယ်နှစ်ခုထားမလဲ သတ်မှတ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>27. Gap</h3>
+<pre>.container {
+    display: grid;
+    gap: 20px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+gap က grid သို့မဟုတ် flex item တွေအကြား အကွာအဝေးကို သတ်မှတ်ပေးပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟣 Level 4 - Effects & Styling</h2>
+
+<div class="lesson-box">
+<h3>28. Pseudo Classes</h3>
+<pre>a:hover {
+    color: red;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Pseudo class တွေက element ရဲ့ အခြေအနေတစ်ခုအပေါ် မူတည်ပြီး style ပြောင်းပေးနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>29. Hover</h3>
+<pre>button:hover {
+    background: blue;
+    color: white;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+:hover ကို mouse က element အပေါ်ရောက်တဲ့အချိန် style ပြောင်းချင်တဲ့အခါ သုံးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>30. Transitions</h3>
+<pre>.button {
+    transition: .3s;
+}
+
+.button:hover {
+    transform: scale(1.05);
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+transition က style ပြောင်းတဲ့အခါ ရုတ်တရက်မဟုတ်ဘဲ ချောမွေ့စွာ ပြောင်းလဲစေပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>31. Border Radius</h3>
+<pre>.box {
+    border-radius: 15px;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+border-radius က element ရဲ့ ထောင့်တွေကို ဝိုင်းအောင် ပြုလုပ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>32. Box Shadow</h3>
+<pre>.card {
+    box-shadow: 0 5px 15px #ddd;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+box-shadow က element အောက်မှာ အရိပ်ထည့်ပေးပြီး card တွေကို ပိုမိုထင်ရှားစေပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>33. Opacity</h3>
+<pre>.box {
+    opacity: 0.5;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+opacity က element ရဲ့ ဖောက်ထွင်းမြင်နိုင်မှုကို သတ်မှတ်ပေးပါတယ်။ 0 က မမြင်ရဘဲ 1 က အပြည့်အဝမြင်ရပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔴 Level 5 - Advanced CSS</h2>
+
+<div class="lesson-box">
+<h3>34. CSS Variables</h3>
+<pre>:root {
+    --main-color: #4f46e5;
+}
+
+h1 {
+    color: var(--main-color);
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+CSS variable က value တစ်ခုကို နာမည်ပေးပြီး နေရာအများကြီးမှာ ပြန်အသုံးပြုနိုင်အောင် ပြုလုပ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>35. Responsive Design</h3>
+<pre>.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Responsive Design ဆိုတာ computer၊ tablet နဲ့ mobile screen အရွယ်အစားအမျိုးမျိုးမှာ website ကောင်းကောင်းပြနိုင်အောင် ပြုလုပ်တာ ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>36. Media Queries</h3>
+<pre>@media(max-width:700px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Media Query ကို screen အရွယ်အစားအလိုက် CSS style ပြောင်းလဲဖို့ အသုံးပြုပါတယ်။ Mobile responsive website တွေမှာ အများကြီးအသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="final-lesson">
+<h2>🏆 Ready for the Puzzle?</h2>
+<p>Lessons တွေကို လေ့လာပြီးပြီဆိုရင် CSS Programming Puzzle ကိုဖြေပြီး XP ရယူပါ။</p>
+<button class="main-btn" onclick="startQuiz()">🧩 Start Puzzle</button>
+</div>
+
+</section>
+
+<section id="quiz" class="page">
+<div class="quiz-container">
+
+<div class="quiz-top">
+<span>Question <b id="questionNumber">1</b> / <b id="totalQuestions">10</b></span>
+<span>⭐ <b id="quizScore">0</b></span>
+</div>
+
+<h1>🧩 Programming Puzzle</h1>
+
+<div class="question-box">
+<h2 id="question">Question</h2>
+</div>
+
+<div id="answers"></div>
+<p id="result"></p>
+
+<button id="nextButton" class="main-btn" onclick="nextQuestion()" style="display:none">
+Next Question →
+</button>
+
+</div>
+</section>
+
+<section id="progressPage" class="page">
+<div class="progress-container">
+
+<h1>🏆 Your Progress</h1>
+
+<div class="progress-card">
+
+<div class="big-score">⭐ <span id="score">0</span> XP</div>
+
+<div class="current-level">
+Level: <b id="level">Beginner</b>
+</div>
+
+<div class="progress-bar">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText">0 / 100 XP</p>
+
+<button class="main-btn" onclick="startQuiz()">🧩 Earn More XP</button>
+<button class="reset-btn" onclick="resetScore()">Reset Score</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>🚀 <strong>CodeQuest</strong></p>
+<p>Learn • Practice • Play • Level Up</p>
+</footer>
+
+<script>
+function showPage(pageName){
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+let page=document.getElementById(pageName);
+if(page)page.classList.add("active");
+updateProgress();
+window.scrollTo(0,0);
+}
+
+let questions=[
+{
+question:"What is CSS mainly used for?",
+answers:["Styling web pages","Creating databases only","Writing documents","Creating videos"],
+correct:0
+},
+{
+question:"Which symbol is used for a class selector?",
+answers:["#",".","@","*"],
+correct:1
+},
+{
+question:"Which symbol is used for an ID selector?",
+answers:[".", "#", "@", "&"],
+correct:1
+},
+{
+question:"Which property changes text color?",
+answers:["background","font-size","color","text-style"],
+correct:2
+},
+{
+question:"Which property changes the background color?",
+answers:["background-color","color-background","bg-color","background-style"],
+correct:0
+},
+{
+question:"Which property controls the outside space of an element?",
+answers:["padding","margin","border","spacing"],
+correct:1
+},
+{
+question:"Which property controls the inside space of an element?",
+answers:["margin","padding","border","space"],
+correct:1
+},
+{
+question:"Which property changes text size?",
+answers:["font-size","text-size","size","font"],
+correct:0
+},
+{
+question:"Which property makes an element a flex container?",
+answers:["display:flex","flex:display","position:flex","layout:flex"],
+correct:0
+},
+{
+question:"Which property centers flex items horizontally?",
+answers:["align-items","justify-content","text-align","flex-center"],
+correct:1
+},
+{
+question:"Which property centers flex items on the cross axis?",
+answers:["justify-content","align-items","text-align","center-items"],
+correct:1
+},
+{
+question:"Which value creates a grid container?",
+answers:["display:grid","grid:display","position:grid","layout:grid"],
+correct:0
+},
+{
+question:"Which property creates grid columns?",
+answers:["grid-columns","grid-template-columns","columns-grid","template-columns"],
+correct:1
+},
+{
+question:"Which property creates space between grid items?",
+answers:["gap","space","grid-space","item-gap-only"],
+correct:0
+},
+{
+question:"Which pseudo-class works when the mouse is over an element?",
+answers:[":click",":hover",":mouse",":over"],
+correct:1
+},
+{
+question:"Which property creates smooth style changes?",
+answers:["transition","smooth","animation-speed","change"],
+correct:0
+},
+{
+question:"Which property rounds corners?",
+answers:["corner-radius","border-radius","radius","round-border"],
+correct:1
+},
+{
+question:"Which property creates a shadow around a box?",
+answers:["shadow","box-shadow","element-shadow","border-shadow"],
+correct:1
+},
+{
+question:"What is the value of fully visible opacity?",
+answers:["0","0.5","1","100"],
+correct:2
+},
+{
+question:"Which property controls element width?",
+answers:["size","width","length","element-width"],
+correct:1
+},
+{
+question:"Which property controls element height?",
+answers:["height","size-height","length","element-height"],
+correct:0
+},
+{
+question:"Which property sets the font family?",
+answers:["font-family","font-type","text-font","family"],
+correct:0
+},
+{
+question:"Which property makes text bold?",
+answers:["font-weight","text-bold","font-bold","weight-text"],
+correct:0
+},
+{
+question:"Which property aligns text to the center?",
+answers:["align-text","text-align","center-text","font-align"],
+correct:1
+},
+{
+question:"Which display value creates a block element?",
+answers:["block","box","element","full"],
+correct:0
+},
+{
+question:"Which position value allows an element to move relative to its normal position?",
+answers:["fixed","relative","absolute","static"],
+correct:1
+},
+{
+question:"Which CSS feature is commonly used for responsive design?",
+answers:["Media Query","CSS Query","Screen Query","Device CSS"],
+correct:0
+},
+{
+question:"Which keyword starts a media query?",
+answers:["@media","@screen","@responsive","@device"],
+correct:0
+},
+{
+question:"Which syntax creates a CSS variable?",
+answers:["--main-color","$main-color","var-main-color","@main-color"],
+correct:0
+},
+{
+question:"Which function uses a CSS variable?",
+answers:["value()","css()","var()","variable()"],
+correct:2
+},
+{
+question:"Which selector targets all elements?",
+answers:["*",".","#","all"],
+correct:0
+},
+{
+question:"Which property controls an element's transparency?",
+answers:["opacity","transparent","visibility","alpha"],
+correct:0
+},
+{
+question:"Which property defines the border?",
+answers:["outline","border","edge","line"],
+correct:1
+},
+{
+question:"Which property controls an element's position?",
+answers:["position","place","location","element-position"],
+correct:0
+},
+{
+question:"Which CSS layout system is based on rows and columns?",
+answers:["Flexbox","Grid","Float","Inline"],
+correct:1
+},
+{
+question:"Which CSS feature helps a website adapt to mobile screens?",
+answers:["Responsive Design","Fixed Design","Desktop Design","Static Design"],
+correct:0
+}
+];
+
+let currentQuestion=0;
+let quizScore=0;
+let quizQuestions=[];
+
+function shuffleArray(array){
+let newArray=[...array];
+
+for(let i=newArray.length-1;i>0;i--){
+let randomIndex=Math.floor(Math.random()*(i+1));
+[newArray[i],newArray[randomIndex]]=[newArray[randomIndex],newArray[i]];
+}
+
+return newArray;
+}
+
+function startQuiz(){
+currentQuestion=0;
+quizScore=0;
+quizQuestions=shuffleArray(questions).slice(0,10);
+document.getElementById("totalQuestions").innerText=quizQuestions.length;
+showPage("quiz");
+loadQuestion();
+}
+
+function loadQuestion(){
+let question=quizQuestions[currentQuestion];
+
+document.getElementById("questionNumber").innerText=currentQuestion+1;
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("question").innerText=question.question;
+document.getElementById("result").innerText="";
+document.getElementById("nextButton").style.display="none";
+
+let answers=document.getElementById("answers");
+answers.innerHTML="";
+
+let shuffledAnswers=question.answers.map((answer,index)=>({
+text:answer,
+originalIndex:index
+}));
+
+shuffleArray(shuffledAnswers).forEach(answerData=>{
+let button=document.createElement("button");
+
+button.innerText=answerData.text;
+button.className="answer";
+
+button.onclick=function(){
+checkAnswer(answerData.originalIndex,button);
+};
+
+answers.appendChild(button);
+});
+}
+
+function checkAnswer(selectedAnswer,selectedButton){
+let question=quizQuestions[currentQuestion];
+let buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(button=>button.disabled=true);
+
+if(selectedAnswer===question.correct){
+
+selectedButton.classList.add("correct");
+quizScore+=20;
+
+document.getElementById("result").innerText="🎉 Correct! +20 XP";
+
+}else{
+
+selectedButton.classList.add("wrong");
+
+buttons.forEach(button=>{
+if(button.innerText===question.answers[question.correct])
+button.classList.add("correct");
+});
+
+document.getElementById("result").innerText="❌ Wrong Answer!";
+}
+
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("nextButton").style.display="inline-block";
+}
+
+function nextQuestion(){
+currentQuestion++;
+
+if(currentQuestion<quizQuestions.length){
+loadQuestion();
+}else{
+finishQuiz();
+}
+}
+
+function finishQuiz(){
+let oldScore=Number(localStorage.getItem("cssScore"))||0;
+let newScore=oldScore+quizScore;
+
+localStorage.setItem("cssScore",newScore);
+
+alert("🎉 Quiz Complete!\n\nYou earned "+quizScore+" XP!");
+
+showPage("progressPage");
+}
+
+function getLevel(score){
+if(score>=800)return"Expert";
+if(score>=500)return"Advanced";
+if(score>=250)return"Intermediate";
+if(score>=100)return"Novice";
+return"Beginner";
+}
+
+function updateProgress(){
+let score=Number(localStorage.getItem("cssScore"))||0;
+let level=getLevel(score);
+
+document.getElementById("score").innerText=score;
+document.getElementById("level").innerText=level;
+
+let progress=score%100;
+
+if(score>=800)progress=100;
+
+document.getElementById("progressBar").style.width=progress+"%";
+document.getElementById("progressText").innerText=progress+" / 100 XP";
+}
+
+function resetScore(){
+if(confirm("Are you sure you want to reset your score?")){
+localStorage.removeItem("cssScore");
+updateProgress();
+alert("Score has been reset!");
+}
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

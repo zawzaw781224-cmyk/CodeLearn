@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CodeLearn Hub - Programming Learning</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif; background:linear-gradient(#cccbda,#409b44,#faf9f9);}
+button{font-family:Arial,sans-serif;cursor:pointer}
+
+header{
+background:linear-gradient(135deg,#460298,#41a850);
+color:white;padding:18px 5%;display:flex;
+justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:15px;
+box-shadow:0 3px 15px rgba(79,70,229,.25)
+}
+.logo{font-size:25px;font-weight:bold}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.second-btn{
+border:0;background:white;color:#4f46e5;
+padding:9px 14px;border-radius:7px;font-size:14px;
+transition:.2s
+}
+nav button:hover,.second-btn:hover{background:#eef2ff;transform:translateY(-2px)}
+
+.page{display:none;max-width:1000px;margin:auto;padding:45px 20px;min-height:85vh}
+.page.active{display:block}
+
+.home-wrapper{position:relative;overflow:hidden}
+.home-wrapper:before,.home-wrapper:after{
+content:"";position:absolute;border-radius:50%;z-index:-1
+}
+.home-wrapper:before{
+width:220px;height:220px;background:#ddd6fe;top:20px;left:-120px
+}
+.home-wrapper:after{
+width:180px;height:180px;background:#c7d2fe;right:-100px;top:150px
+}
+
+.hero{
+text-align:center;padding:65px 25px 55px;
+background:linear-gradient(135deg,#848de0,#f1f1fc,#39973e);
+border-radius:20px;margin-bottom:35px;
+box-shadow:0 8px 30px rgba(79,70,229,.1);
+border:1px solid #e0e7ff
+}
+.hero-icon{
+font-size:70px;width:110px;height:110px;display:flex;
+justify-content:center;align-items:center;margin:0 auto 20px;
+background:white;border-radius:25px;
+box-shadow:0 8px 25px rgba(79,70,229,.15)
+}
+.hero h1{font-size:46px;color:#4f46e5;margin-bottom:12px}
+.hero h2{font-size:22px;color:#374151;margin-bottom:20px}
+.hero p{max-width:650px;margin:auto;line-height:1.8;font-size:18px;color:#4b5563}
+
+.home-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.badge{
+background:white;color:#4f46e5;padding:8px 14px;border-radius:30px;
+font-size:14px;border:1px solid #ddd6fe
+}
+
+.main-btn{
+background:#897ef7;color:white;border:0;padding:12px 20px;
+border-radius:7px;font-size:16px;margin:5px;transition:.2s
+}
+.main-btn:hover{background:#3730a3;transform:translateY(-2px);box-shadow:0 5px 15px rgba(79,70,229,.25)}
+.second-btn{border:2px solid #4f46e5;padding:10px 20px;font-size:16px;margin:5px}
+
+.home-section-title{text-align:center;margin:35px 0 20px}
+.home-section-title h2{color:#4f46e5;margin-bottom:8px}
+.home-section-title p{color:#6b7280}
+
+.features,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{
+background:white;padding:28px 22px;border-radius:12px;text-align:center;
+box-shadow:0 4px 15px #ddd;transition:.2s;border:1px solid #eef2f7
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px #d8dbe3}
+.feature-card div{font-size:42px;margin-bottom:12px}
+.feature-card h3{color:#4f46e5;margin-bottom:10px}
+.feature-card p,.step-card p{line-height:1.6;color:#555}
+
+.steps{gap:18px;margin-top:20px}
+.step-card{
+background:white;padding:22px;border-radius:10px;
+border-left:5px solid #4f46e5;box-shadow:0 3px 10px #ddd
+}
+.step-number{
+display:inline-flex;width:35px;height:35px;align-items:center;
+justify-content:center;background:#4f46e5;color:white;
+border-radius:50%;margin-bottom:10px;font-weight:bold
+}
+.step-card h3{margin-bottom:8px;color:#374151}
+
+.page-title{text-align:center;margin-bottom:35px}
+.page-title h1{color:#4f46e5;margin-bottom:10px}
+.page-title p{line-height:1.6}
+.level-title{margin:40px 0 20px;color:#4f46e5}
+
+.lesson-box{
+background:white;padding:25px;margin:18px 0;border-radius:10px;
+box-shadow:0 3px 10px #ddd
+}
+.lesson-box h3{color:#4f46e5;margin-bottom:12px}
+.lesson-box p{line-height:1.7;margin-bottom:12px}
+.mm-subtitle{
+margin-top:18px;padding:15px 18px;background:#fef3c7;
+color:#78350f;border-left:5px solid #f59e0b;
+border-radius:7px;line-height:1.9;font-size:15px
+}
+.mm-subtitle strong{color:#92400e}
+
+pre{
+background:#111827;color:#00ff88;padding:18px;border-radius:7px;
+overflow-x:auto;line-height:1.6;font-family:Consolas,Monaco,monospace
+}
+
+.final-lesson{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;text-align:center;padding:40px;margin-top:40px;border-radius:12px
+}
+.final-lesson p{margin:15px 0}
+
+.quiz-container{
+background:white;padding:35px;border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.quiz-top{display:flex;justify-content:space-between;margin-bottom:25px;font-size:18px}
+.quiz-container h1{color:#4f46e5;margin-bottom:25px}
+.question-box{background:#eef2ff;padding:25px;border-radius:10px;margin-bottom:20px}
+#question{white-space:pre-line;line-height:1.6}
+.answer{
+display:block;width:100%;padding:15px;margin:10px 0;
+border:2px solid #ddd;background:#f8fafc;color:#222;
+border-radius:8px;text-align:left;font-size:16px;transition:.2s
+}
+.answer:hover{border-color:#4f46e5;transform:translateX(3px)}
+.answer:disabled{cursor:not-allowed}
+.correct{background:#bbf7d0!important;border-color:#16a34a!important;color:#166534!important}
+.wrong{background:#fecaca!important;border-color:#dc2626!important;color:#991b1b!important}
+#result{font-size:18px;font-weight:bold;min-height:25px;margin-top:15px}
+
+.progress-container{text-align:center}
+.progress-container>h1{color:#4f46e5}
+.progress-card{
+max-width:600px;margin:30px auto;padding:40px;background:white;
+border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.big-score{font-size:40px;color:#4f46e5;margin:20px}
+.current-level{font-size:25px;color:#16a34a;margin:20px}
+.progress-bar{
+width:100%;height:22px;background:#ddd;border-radius:20px;
+overflow:hidden;margin:25px 0 10px
+}
+#progressBar{
+height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#7c3aed);
+transition:.5s
+}
+.reset-btn{
+background:#dc2626;color:white;border:0;padding:12px 18px;
+border-radius:7px;margin:5px
+}
+.reset-btn:hover{background:#b91c1c}
+
+footer{
+text-align:center;background:#111827;color:white;padding:25px 15px;
+margin-top:30px;line-height:1.7
+}
+
+@media(max-width:700px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+nav{justify-content:center}
+nav button{padding:8px 10px;font-size:13px}
+.page{padding:30px 15px}
+.hero{padding:45px 18px}
+.hero h1{font-size:35px}
+.hero h2{font-size:19px}
+.hero p{font-size:16px}
+.features,.steps{grid-template-columns:1fr}
+.quiz-container{padding:20px}
+.lesson-box{padding:18px}
+pre{font-size:13px}
+.mm-subtitle{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚀 CodeLearn Hub.</div>
+<nav>
+<button onclick ="window.location.href='index.html'">🤖 Back Main Page</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('lessons')">📚 Lessons</button>
+<button onclick="startQuiz()">🧩 Puzzle</button>
+<button onclick="showPage('progressPage')">🏆 Progress</button>
+</nav>
+</header>
+
+<section id="home" class="page active">
+<div class="home-wrapper">
+
+<div class="hero">
+<div class="hero-icon">💻</div>
+<h1>Learn Python Programming</h1>
+<h2>Learn • Practice • Play • Level Up</h2>
+<p>
+Python Programming ကို အခြေခံကနေ တစ်ဆင့်ချင်းလေ့လာပြီး
+Puzzle တွေဖြေကာ XP ရယူပါ။ Beginner အတွက် လွယ်ကူပြီး
+နားလည်ရလွယ်အောင် ပြုလုပ်ထားပါတယ်။
+</p>
+
+<div class="home-badges">
+<span class="badge">📚 Beginner Friendly</span>
+<span class="badge">💻 Python</span>
+<span class="badge">🧩 Practice</span>
+<span class="badge">🏆 XP System</span>
+</div>
+
+<div style="margin-top:30px">
+<button class="main-btn" onclick="showPage('lessons')">📚 Start Learning</button>
+<button class="second-btn" onclick="startQuiz()">🧩 Play Puzzle</button>
+</div>
+</div>
+
+<div class="home-section-title">
+<h2>🚀 What You Can Do</h2>
+<p>CodeLearn Hub နဲ့ Programming ကို လေ့လာ၊ လေ့ကျင့်ပြီး တိုးတက်အောင်လုပ်ပါ။</p>
+</div>
+
+<div class="features">
+
+<div class="feature-card">
+<div>📚</div>
+<h3>Learn</h3>
+<p>Python ကို Basic ကနေ Intermediate အထိ step by step လေ့လာနိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🧩</div>
+<h3>Practice</h3>
+<p>Programming Puzzle တွေကို ဖြေဆိုပြီး ကိုယ်တိုင် စမ်းသပ်လေ့ကျင့်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🏆</div>
+<h3>Level Up</h3>
+<p>Quiz ဖြေပြီး XP ရယူကာ Beginner ကနေ Expert အထိ တက်နိုင်ပါတယ်။</p>
+</div>
+
+</div>
+
+<div class="home-section-title">
+<h2>🎯 How It Works</h2>
+<p>အောက်ပါအဆင့် ၃ ဆင့်နဲ့ စတင်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="steps">
+
+<div class="step-card">
+<div class="step-number">1</div>
+<h3>📖 Learn</h3>
+<p>Lessons ထဲက Python အခြေခံတွေကို လေ့လာပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">2</div>
+<h3>🧩 Practice</h3>
+<p>Puzzle တွေဖြေပြီး ကိုယ်သိထားတာတွေကို စမ်းသပ်ပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">3</div>
+<h3>🏆 Level Up</h3>
+<p>XP ရယူပြီး Programming Level ကို မြှင့်တင်ပါ။</p>
+</div>
+
+</div>
+
+<div class="final-lesson">
+<h2>🚀 Start Your Coding Journey</h2>
+<p>Programming ကို ဒီနေ့ကစပြီး လေ့လာလိုက်ပါ။</p>
+<button class="main-btn" onclick="showPage('lessons')">📚 Explore Lessons</button>
+</div>
+
+</div>
+</section>
+
+<section id="lessons" class="page">
+
+<div class="page-title">
+<h1>📚 Python Learning Center</h1>
+<p>Beginner ကနေ Intermediate အထိ Python ကို လေ့လာပါ။</p>
+</div>
+
+<h2 class="level-title">🟢 Level 1 - Python Basics</h2>
+
+<div class="lesson-box">
+<h3>1. What is Python?</h3>
+<p>Python ဆိုတာ ရေးသားရလွယ်ကူပြီး application, web, automation, data science စတဲ့နေရာတွေမှာ အသုံးများတဲ့ programming language တစ်ခုဖြစ်ပါတယ်။</p>
+<pre>Python = Programming Language
+Easy to Read
+Easy to Learn</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Python က syntax ရိုးရှင်းပြီး beginner တွေအတွက် လေ့လာရလွယ်တဲ့ programming language ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>2. Print</h3>
+<p>print() ကို screen ပေါ်မှာ data တွေ ပြဖို့ အသုံးပြုပါတယ်။</p>
+<pre>print("Hello World")
+print("Python")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+print() ဆိုတာ Python မှာ စာသား၊ နံပါတ်နဲ့ result တွေကို screen ပေါ်မှာ ပြဖို့ အသုံးပြုတဲ့ function ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>3. Variables</h3>
+<p>Variable ဆိုတာ data တွေကို သိမ်းထားဖို့ အသုံးပြုပါတယ်။</p>
+<pre>name = "Mg Mg"
+age = 20
+country = "Myanmar"</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Python မှာ variable တည်ဆောက်ဖို့ let သို့မဟုတ် const မလိုပါဘူး။ Variable name နောက်မှာ value တိုက်ရိုက် assign လုပ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>4. Data Types</h3>
+<pre>name = "Mg Mg"
+age = 20
+student = True
+value = None</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+String က စာသား၊ Integer က ကိန်းပြည့်၊ Boolean က True / False နဲ့ None က တန်ဖိုးမရှိတာကို ဖော်ပြပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>5. Strings</h3>
+<pre>first_name = "Mg"
+last_name = "Mg"
+
+full_name = first_name + " " + last_name
+print(full_name)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+String ဆိုတာ စာသားတွေကို ဆိုလိုပါတယ်။ String နှစ်ခုကို + operator နဲ့ ပေါင်းနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>6. Numbers</h3>
+<pre>a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Python မှာ integer နဲ့ float စတဲ့ number data type တွေကို တွက်ချက်မှုတွေအတွက် အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>7. Input</h3>
+<pre>name = input("Enter your name: ")
+print(name)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+input() ကို user ဆီက data ရယူဖို့ အသုံးပြုပါတယ်။ input() က ရလာတဲ့ value ကို variable ထဲမှာ သိမ်းနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>8. Type Conversion</h3>
+<pre>age = input("Enter age: ")
+age = int(age)
+
+print(age + 5)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+input() က ပုံမှန်အားဖြင့် string ပြန်ပေးတာကြောင့် number အဖြစ်သုံးချင်ရင် int() သို့မဟုတ် float() နဲ့ ပြောင်းနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>9. Operators</h3>
+<pre>a = 10
+b = 3
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a % b)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
++ ပေါင်း၊ - နှုတ်၊ * မြှောက်၊ / စား၊ % က remainder ရယူဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟡 Level 2 - Control & Functions</h2>
+
+<div class="lesson-box">
+<h3>10. If</h3>
+<pre>age = 20
+
+if age >= 18:
+    print("Adult")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+if ကို condition တစ်ခုမှန်မမှန် စစ်ပြီး မှန်တဲ့အခါ code run ဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>11. If / Else</h3>
+<pre>age = 15
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Child")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+if condition မှန်ရင် ပထမ code ကို run ပြီး မမှန်ရင် else ထဲက code ကို run ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>12. Elif</h3>
+<pre>mark = 75
+
+if mark >= 80:
+    print("A")
+elif mark >= 60:
+    print("B")
+else:
+    print("C")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Condition တစ်ခုထက်ပိုပြီး စစ်ချင်တဲ့အခါ elif ကို အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>13. Comparison Operators</h3>
+<pre>age = 20
+
+print(age > 18)
+print(age < 18)
+print(age == 20)
+print(age != 10)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+> ကြီးတာ၊ < ငယ်တာ၊ == တူတာ၊ != မတူတာကို စစ်ဖို့ comparison operators တွေကို အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>14. Logical Operators</h3>
+<pre>age = 20
+student = True
+
+if age >= 18 and student == True:
+    print("Student")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+and က နှစ်ခုလုံးမှန်ရမယ်၊ or က တစ်ခုခုမှန်ရင်ရပြီး not က condition ကို ပြောင်းပြန်လုပ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>15. For Loop</h3>
+<pre>for i in range(1, 6):
+    print(i)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+For loop ကို code တစ်ပိုင်းကို အကြိမ်ကြိမ် ပြန်လုပ်ချင်တဲ့အခါ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>16. While Loop</h3>
+<pre>i = 1
+
+while i <= 5:
+    print(i)
+    i += 1</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+While loop က condition မှန်နေသရွေ့ code ကို ထပ်ခါထပ်ခါ run ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>17. Functions</h3>
+<pre>def hello():
+    print("Hello World")
+
+hello()</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Function ဆိုတာ code တွေကို အုပ်စုတစ်ခုအဖြစ် စုစည်းပြီး လိုတဲ့အချိန်မှာ ပြန်ခေါ်သုံးနိုင်အောင် ပြုလုပ်ထားတာ ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>18. Function Parameters</h3>
+<pre>def greet(name):
+    print("Hello " + name)
+
+greet("Mg Mg")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Parameter ဆိုတာ function ထဲကို အပြင်က data ထည့်ပေးဖို့ အသုံးပြုတဲ့ variable ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔵 Level 3 - Lists & Dictionaries</h2>
+
+<div class="lesson-box">
+<h3>19. Return Value</h3>
+<pre>def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+return ကို function ကနေ result တစ်ခု ပြန်ပေးချင်တဲ့အခါ သုံးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>20. Lists</h3>
+<pre>fruits = [
+    "Apple",
+    "Banana",
+    "Orange"
+]
+
+print(fruits)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+List ဆိုတာ data အများကြီးကို variable တစ်ခုထဲမှာ စုစည်းသိမ်းထားနိုင်တဲ့ data structure ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>21. List Index</h3>
+<pre>fruits = [
+    "Apple",
+    "Banana",
+    "Orange"
+]
+
+print(fruits[0])
+print(fruits[1])</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Python မှာ List index က 0 ကနေ စပါတယ်။ ဒါကြောင့် fruits[0] က Apple ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>22. Append & Remove</h3>
+<pre>fruits = ["Apple", "Banana"]
+
+fruits.append("Orange")
+print(fruits)
+
+fruits.remove("Banana")
+print(fruits)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+append() က list ရဲ့ အဆုံးမှာ item ထည့်ပေးပြီး remove() က သတ်မှတ်ထားတဲ့ item ကို ဖယ်ရှားပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>23. List Loop</h3>
+<pre>fruits = [
+    "Apple",
+    "Banana",
+    "Orange"
+]
+
+for fruit in fruits:
+    print(fruit)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+List ထဲက item တစ်ခုချင်းစီကို loop ပတ်ပြီး code run ချင်တဲ့အခါ for loop ကို အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>24. Dictionaries</h3>
+<pre>student = {
+    "name": "Mg Mg",
+    "age": 20,
+    "major": "Computer Science"
+}
+
+print(student["name"])</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Dictionary ဆိုတာ data တွေကို key : value ပုံစံနဲ့ သိမ်းထားနိုင်တဲ့ data structure ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>25. Dictionary Methods</h3>
+<pre>student = {
+    "name": "Mg Mg",
+    "age": 20
+}
+
+print(student.keys())
+print(student.values())
+print(student.items())</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+keys() က key တွေ၊ values() က value တွေ၊ items() က key နဲ့ value တွေကို ရယူနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>26. Tuple</h3>
+<pre>colors = (
+    "Red",
+    "Green",
+    "Blue"
+)
+
+print(colors[0])</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Tuple က List နဲ့ ဆင်တူပေမယ့် တည်ဆောက်ပြီးနောက် value တွေကို ပြောင်းလဲလို့မရတဲ့ data structure ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟣 Level 4 - Useful Python</h2>
+
+<div class="lesson-box">
+<h3>27. Sets</h3>
+<pre>numbers = {
+    1,
+    2,
+    3,
+    3
+}
+
+print(numbers)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Set က duplicate value တွေကို မသိမ်းထားဘဲ unique value တွေကိုသာ သိမ်းထားပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>28. String Methods</h3>
+<pre>name = "python"
+
+print(name.upper())
+print(name.lower())
+print(name.capitalize())</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+String methods တွေကို စာသားတွေကို uppercase, lowercase နဲ့ capitalize စတာတွေ ပြုလုပ်ဖို့ သုံးနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>29. Math</h3>
+<pre>import math
+
+print(math.sqrt(25))
+print(math.ceil(5.2))
+print(math.floor(5.8))</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+math module ကို ဂဏန်းဆိုင်ရာ တွက်ချက်မှုတွေမှာ အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>30. Random Number</h3>
+<pre>import random
+
+number = random.randint(1, 10)
+
+print(number)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+random module ကို random value တွေ ထုတ်ဖို့ အသုံးပြုပါတယ်။ randint() က သတ်မှတ်ထားတဲ့ range အတွင်းက integer တစ်ခုကို ရွေးပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>31. Date & Time</h3>
+<pre>from datetime import datetime
+
+today = datetime.now()
+
+print(today)
+print(today.year)
+print(today.month)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+datetime module ကို လက်ရှိနေ့စွဲနဲ့ အချိန်ကို ရယူဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>32. File Handling</h3>
+<pre>file = open("data.txt", "w")
+file.write("Hello Python")
+file.close()</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+File handling ကို file ထဲမှာ data ရေးခြင်း၊ ဖတ်ခြင်းနဲ့ သိမ်းဆည်းခြင်းတွေမှာ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>33. Try / Except</h3>
+<pre>try:
+    number = int("abc")
+except:
+    print("Error")</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+try / except ကို program run နေစဉ် error တက်လာတဲ့အခါ program ရပ်မသွားအောင် error ကို ထိန်းချုပ်ဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>34. Modules</h3>
+<pre>import random
+
+number = random.randint(1, 100)
+
+print(number)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Module ဆိုတာ Python code တွေကို ပြန်လည်အသုံးပြုနိုင်အောင် စုစည်းထားတဲ့ file သို့မဟုတ် library တစ်ခု ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>35. Classes</h3>
+<pre>class Student:
+    def __init__(self, name):
+        self.name = name
+
+student = Student("Mg Mg")
+
+print(student.name)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Class ဆိုတာ object တွေတည်ဆောက်ဖို့ blueprint တစ်ခုလို ဖြစ်ပါတယ်။ Object Oriented Programming မှာ အသုံးများပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>36. List Comprehension</h3>
+<pre>numbers = [1, 2, 3, 4, 5]
+
+squares = [
+    number * number
+    for number in numbers
+]
+
+print(squares)</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+List comprehension က list အသစ်တစ်ခုကို တိုတောင်းပြီး ရေးသားရလွယ်တဲ့ syntax နဲ့ ဖန်တီးနိုင်အောင် ကူညီပေးပါတယ်။
+</p>
+</div>
+
+<div class="final-lesson">
+<h2>🏆 Ready for the Puzzle?</h2>
+<p>Lessons တွေကို လေ့လာပြီးပြီဆိုရင် Programming Puzzle ကိုဖြေပြီး XP ရယူပါ။</p>
+<button class="main-btn" onclick="startQuiz()">🧩 Start Puzzle</button>
+</div>
+
+</section>
+
+<section id="quiz" class="page">
+<div class="quiz-container">
+
+<div class="quiz-top">
+<span>Question <b id="questionNumber">1</b> / <b id="totalQuestions">10</b></span>
+<span>⭐ <b id="quizScore">0</b></span>
+</div>
+
+<h1>🧩 Programming Puzzle</h1>
+
+<div class="question-box">
+<h2 id="question">Question</h2>
+</div>
+
+<div id="answers"></div>
+<p id="result"></p>
+
+<button id="nextButton" class="main-btn" onclick="nextQuestion()" style="display:none">
+Next Question →
+</button>
+
+</div>
+</section>
+
+<section id="progressPage" class="page">
+<div class="progress-container">
+
+<h1>🏆 Your Progress</h1>
+
+<div class="progress-card">
+
+<div class="big-score">⭐ <span id="score">0</span> XP</div>
+
+<div class="current-level">
+Level: <b id="level">Beginner</b>
+</div>
+
+<div class="progress-bar">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText">0 / 100 XP</p>
+
+<button class="main-btn" onclick="startQuiz()">🧩 Earn More XP</button>
+<button class="reset-btn" onclick="resetScore()">Reset Score</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>🚀 <strong>CodeQuest</strong></p>
+<p>Learn • Practice • Play • Level Up</p>
+</footer>
+
+<script>
+function showPage(pageName){
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+let page=document.getElementById(pageName);
+if(page)page.classList.add("active");
+updateProgress();
+window.scrollTo(0,0);
+}
+
+let questions=[
+{
+question:"What is Python?",
+answers:["A programming language","A database","An operating system","A browser"],
+correct:0
+},
+{
+question:"Which function displays output in Python?",
+answers:["print()","show()","display()","write()"],
+correct:0
+},
+{
+question:"Which symbol is used to assign a value to a variable?",
+answers:["=","==","===","!="],
+correct:0
+},
+{
+question:"What is the output?\n\nx = 5\ny = 3\nprint(x + y)",
+answers:["2","8","15","53"],
+correct:1
+},
+{
+question:"Which data type stores text?",
+answers:["String","Integer","Boolean","List"],
+correct:0
+},
+{
+question:"Which value represents True in Python?",
+answers:["true","TRUE","True","1"],
+correct:2
+},
+{
+question:"Which value represents no value in Python?",
+answers:["null","None","empty","nil"],
+correct:1
+},
+{
+question:"Which function gets input from a user?",
+answers:["input()","get()","read()","user()"],
+correct:0
+},
+{
+question:"Which function converts a value to an integer?",
+answers:["number()","integer()","int()","toInt()"],
+correct:2
+},
+{
+question:"Which operator is used for addition?",
+answers:["+","-","*","/"],
+correct:0
+},
+{
+question:"Which operator gives the remainder?",
+answers:["/","%","//","**"],
+correct:1
+},
+{
+question:"Which keyword is used for a condition?",
+answers:["if","when","check","condition"],
+correct:0
+},
+{
+question:"Which keyword is used when the if condition is false?",
+answers:["else","otherwise","false","end"],
+correct:0
+},
+{
+question:"Which keyword checks another condition?",
+answers:["elseif","elif","else if","check"],
+correct:1
+},
+{
+question:"Which operator means equal to in Python?",
+answers:["=","==","===","equals"],
+correct:1
+},
+{
+question:"Which operator means not equal?",
+answers:["!=","<>","not=","!=="],
+correct:0
+},
+{
+question:"Which logical operator requires both conditions to be true?",
+answers:["or","and","not","both"],
+correct:1
+},
+{
+question:"Which loop is commonly used to repeat through a list?",
+answers:["for","if","switch","case"],
+correct:0
+},
+{
+question:"Which function is commonly used with for loops to create a sequence of numbers?",
+answers:["range()","sequence()","numbers()","loop()"],
+correct:0
+},
+{
+question:"Which loop continues while a condition is true?",
+answers:["for","while","repeat","loop"],
+correct:1
+},
+{
+question:"Which keyword creates a function?",
+answers:["function","def","func","create"],
+correct:1
+},
+{
+question:"Which keyword sends a value back from a function?",
+answers:["send","return","back","output"],
+correct:1
+},
+{
+question:"Which data structure uses square brackets?",
+answers:["Dictionary","Tuple","List","Set"],
+correct:2
+},
+{
+question:"Which method adds an item to a list?",
+answers:["add()","append()","push()","insertEnd()"],
+correct:1
+},
+{
+question:"Which method removes a specific item from a list?",
+answers:["remove()","delete()","popItem()","erase()"],
+correct:0
+},
+{
+question:"What is the first index of a Python list?",
+answers:["0","1","-1","first"],
+correct:0
+},
+{
+question:"Which data structure uses key and value pairs?",
+answers:["List","Tuple","Dictionary","String"],
+correct:2
+},
+{
+question:"Which dictionary method returns keys?",
+answers:["keys()","getKeys()","keyList()","allKeys()"],
+correct:0
+},
+{
+question:"Which data structure does not allow duplicate values?",
+answers:["List","Set","String","Tuple"],
+correct:1
+},
+{
+question:"Which collection cannot normally be changed after creation?",
+answers:["List","Dictionary","Tuple","Set"],
+correct:2
+},
+{
+question:"Which module is used for random numbers?",
+answers:["random","number","mathRandom","rand"],
+correct:0
+},
+{
+question:"Which function creates a random integer in a range?",
+answers:["random.number()","random.randint()","random.int()","random.range()"],
+correct:1
+},
+{
+question:"Which module is used for mathematical functions?",
+answers:["math","calculate","number","formula"],
+correct:0
+},
+{
+question:"Which module is commonly used for date and time?",
+answers:["timeDate","datetime","dateTimePython","calendarTime"],
+correct:1
+},
+{
+question:"Which keyword is used to handle errors?",
+answers:["try / except","check / error","error / catch","handle"],
+correct:0
+},
+{
+question:"Which keyword is used to create a class?",
+answers:["object","class","create","struct"],
+correct:1
+},
+{
+question:"Which syntax is useful for creating lists in a shorter way?",
+answers:["List Loop","List Comprehension","List Builder","List Function"],
+correct:1
+},
+{
+question:"Which method converts text to uppercase?",
+answers:["upper()","uppercase()","toUpper()","capital()"],
+correct:0
+},
+{
+question:"Which method converts text to lowercase?",
+answers:["lower()","lowercase()","toLower()","small()"],
+correct:0
+},
+{
+question:"Which statement imports a module?",
+answers:["include","import","using","require"],
+correct:1
+},
+{
+question:"What does len() return?",
+answers:["The data type","The length","The last item","The first item"],
+correct:1
+},
+{
+question:"What does type() return?",
+answers:["The value","The length","The data type","The variable name"],
+correct:2
+},
+{
+question:"Which file mode is commonly used to write to a file?",
+answers:["r","w","x","read"],
+correct:1
+},
+{
+question:"Which method writes text into a file?",
+answers:["write()","printFile()","send()","put()"],
+correct:0
+},
+{
+question:"What does import random do?",
+answers:["Creates a random variable","Loads the random module","Deletes random values","Creates a loop"],
+correct:1
+}
+];
+
+let currentQuestion=0;
+let quizScore=0;
+let quizQuestions=[];
+
+function shuffleArray(array){
+let newArray=[...array];
+
+for(let i=newArray.length-1;i>0;i--){
+let randomIndex=Math.floor(Math.random()*(i+1));
+[newArray[i],newArray[randomIndex]]=[newArray[randomIndex],newArray[i]];
+}
+
+return newArray;
+}
+
+function startQuiz(){
+currentQuestion=0;
+quizScore=0;
+quizQuestions=shuffleArray(questions).slice(0,10);
+document.getElementById("totalQuestions").innerText=quizQuestions.length;
+showPage("quiz");
+loadQuestion();
+}
+
+function loadQuestion(){
+let question=quizQuestions[currentQuestion];
+
+document.getElementById("questionNumber").innerText=currentQuestion+1;
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("question").innerText=question.question;
+document.getElementById("result").innerText="";
+document.getElementById("nextButton").style.display="none";
+
+let answers=document.getElementById("answers");
+answers.innerHTML="";
+
+let shuffledAnswers=question.answers.map((answer,index)=>({
+text:answer,
+originalIndex:index
+}));
+
+shuffleArray(shuffledAnswers).forEach(answerData=>{
+let button=document.createElement("button");
+
+button.innerText=answerData.text;
+button.className="answer";
+
+button.onclick=function(){
+checkAnswer(answerData.originalIndex,button);
+};
+
+answers.appendChild(button);
+});
+}
+
+function checkAnswer(selectedAnswer,selectedButton){
+let question=quizQuestions[currentQuestion];
+let buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(button=>button.disabled=true);
+
+if(selectedAnswer===question.correct){
+
+selectedButton.classList.add("correct");
+quizScore+=20;
+
+document.getElementById("result").innerText="🎉 Correct! +20 XP";
+
+}else{
+
+selectedButton.classList.add("wrong");
+
+buttons.forEach(button=>{
+if(button.innerText===question.answers[question.correct])
+button.classList.add("correct");
+});
+
+document.getElementById("result").innerText="❌ Wrong Answer!";
+}
+
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("nextButton").style.display="inline-block";
+}
+
+function nextQuestion(){
+currentQuestion++;
+
+if(currentQuestion<quizQuestions.length){
+loadQuestion();
+}else{
+finishQuiz();
+}
+}
+
+function finishQuiz(){
+let oldScore=Number(localStorage.getItem("score"))||0;
+let newScore=oldScore+quizScore;
+
+localStorage.setItem("score",newScore);
+
+alert("🎉 Quiz Complete!\n\nYou earned "+quizScore+" XP!");
+
+showPage("progressPage");
+}
+
+function getLevel(score){
+if(score>=800)return"Expert";
+if(score>=500)return"Advanced";
+if(score>=250)return"Intermediate";
+if(score>=100)return"Novice";
+return"Beginner";
+}
+
+function updateProgress(){
+let score=Number(localStorage.getItem("score"))||0;
+let level=getLevel(score);
+
+document.getElementById("score").innerText=score;
+document.getElementById("level").innerText=level;
+
+let progress=score%100;
+
+if(score>=800)progress=100;
+
+document.getElementById("progressBar").style.width=progress+"%";
+document.getElementById("progressText").innerText=progress+" / 100 XP";
+}
+
+function resetScore(){
+if(confirm("Are you sure you want to reset your score?")){
+localStorage.removeItem("score");
+updateProgress();
+alert("Score has been reset!");
+}
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

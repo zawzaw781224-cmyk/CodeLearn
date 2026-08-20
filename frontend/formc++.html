@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CodeLearn Hub - C++ Programming Learning</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif; background:linear-gradient(#cccbda,#409b44,#faf9f9);}
+button{font-family:Arial,sans-serif;cursor:pointer}
+
+header{
+background:linear-gradient(135deg,#460298,#41a850);
+color:white;padding:18px 5%;display:flex;
+justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:15px;
+box-shadow:0 3px 15px rgba(79,70,229,.25)
+}
+.logo{font-size:25px;font-weight:bold}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.second-btn{
+border:0;background:white;color:#4f46e5;
+padding:9px 14px;border-radius:7px;font-size:14px;
+transition:.2s
+}
+nav button:hover,.second-btn:hover{background:#eef2ff;transform:translateY(-2px)}
+
+.page{display:none;max-width:1000px;margin:auto;padding:45px 20px;min-height:85vh}
+.page.active{display:block}
+
+.home-wrapper{position:relative;overflow:hidden}
+.home-wrapper:before,.home-wrapper:after{
+content:"";position:absolute;border-radius:50%;z-index:-1
+}
+.home-wrapper:before{
+width:220px;height:220px;background:#ddd6fe;top:20px;left:-120px
+}
+.home-wrapper:after{
+width:180px;height:180px;background:#c7d2fe;right:-100px;top:150px
+}
+
+.hero{
+text-align:center;padding:65px 25px 55px;
+background:linear-gradient(135deg,#848de0,#f1f1fc,#39973e);
+border-radius:20px;margin-bottom:35px;
+box-shadow:0 8px 30px rgba(79,70,229,.1);
+border:1px solid #e0e7ff
+}
+.hero-icon{
+font-size:70px;width:110px;height:110px;display:flex;
+justify-content:center;align-items:center;margin:0 auto 20px;
+background:white;border-radius:25px;
+box-shadow:0 8px 25px rgba(79,70,229,.15)
+}
+.hero h1{font-size:46px;color:#4f46e5;margin-bottom:12px}
+.hero h2{font-size:22px;color:#374151;margin-bottom:20px}
+.hero p{max-width:650px;margin:auto;line-height:1.8;font-size:18px;color:#4b5563}
+
+.home-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.badge{
+background:white;color:#4f46e5;padding:8px 14px;border-radius:30px;
+font-size:14px;border:1px solid #ddd6fe
+}
+
+.main-btn{
+background:#4f46e5;color:white;border:0;padding:12px 20px;
+border-radius:7px;font-size:16px;margin:5px;transition:.2s
+}
+.main-btn:hover{background:#3730a3;transform:translateY(-2px);box-shadow:0 5px 15px rgba(79,70,229,.25)}
+.second-btn{border:2px solid #4f46e5;padding:10px 20px;font-size:16px;margin:5px}
+
+.home-section-title{text-align:center;margin:35px 0 20px}
+.home-section-title h2{color:#4f46e5;margin-bottom:8px}
+.home-section-title p{color:#6b7280}
+
+.features,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{
+background:white;padding:28px 22px;border-radius:12px;text-align:center;
+box-shadow:0 4px 15px #ddd;transition:.2s;border:1px solid #eef2f7
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px #d8dbe3}
+.feature-card div{font-size:42px;margin-bottom:12px}
+.feature-card h3{color:#4f46e5;margin-bottom:10px}
+.feature-card p,.step-card p{line-height:1.6;color:#555}
+
+.steps{gap:18px;margin-top:20px}
+.step-card{
+background:white;padding:22px;border-radius:10px;
+border-left:5px solid #4f46e5;box-shadow:0 3px 10px #ddd
+}
+.step-number{
+display:inline-flex;width:35px;height:35px;align-items:center;
+justify-content:center;background:#4f46e5;color:white;
+border-radius:50%;margin-bottom:10px;font-weight:bold
+}
+.step-card h3{margin-bottom:8px;color:#374151}
+
+.page-title{text-align:center;margin-bottom:35px}
+.page-title h1{color:#4f46e5;margin-bottom:10px}
+.page-title p{line-height:1.6}
+.level-title{margin:40px 0 20px;color:#4f46e5}
+
+.lesson-box{
+background:white;padding:25px;margin:18px 0;border-radius:10px;
+box-shadow:0 3px 10px #ddd
+}
+.lesson-box h3{color:#4f46e5;margin-bottom:12px}
+.lesson-box p{line-height:1.7;margin-bottom:12px}
+.mm-subtitle{
+margin-top:18px;padding:15px 18px;background:#fef3c7;
+color:#78350f;border-left:5px solid #f59e0b;
+border-radius:7px;line-height:1.9;font-size:15px
+}
+.mm-subtitle strong{color:#92400e}
+
+pre{
+background:#111827;color:#00ff88;padding:18px;border-radius:7px;
+overflow-x:auto;line-height:1.6;font-family:Consolas,Monaco,monospace
+}
+
+.final-lesson{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;text-align:center;padding:40px;margin-top:40px;border-radius:12px
+}
+.final-lesson p{margin:15px 0}
+
+.quiz-container{
+background:white;padding:35px;border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.quiz-top{display:flex;justify-content:space-between;margin-bottom:25px;font-size:18px}
+.quiz-container h1{color:#4f46e5;margin-bottom:25px}
+.question-box{background:#eef2ff;padding:25px;border-radius:10px;margin-bottom:20px}
+#question{white-space:pre-line;line-height:1.6}
+.answer{
+display:block;width:100%;padding:15px;margin:10px 0;
+border:2px solid #ddd;background:#f8fafc;color:#222;
+border-radius:8px;text-align:left;font-size:16px;transition:.2s
+}
+.answer:hover{border-color:#4f46e5;transform:translateX(3px)}
+.answer:disabled{cursor:not-allowed}
+.correct{background:#bbf7d0!important;border-color:#16a34a!important;color:#166534!important}
+.wrong{background:#fecaca!important;border-color:#dc2626!important;color:#991b1b!important}
+#result{font-size:18px;font-weight:bold;min-height:25px;margin-top:15px}
+
+.progress-container{text-align:center}
+.progress-container>h1{color:#4f46e5}
+.progress-card{
+max-width:600px;margin:30px auto;padding:40px;background:white;
+border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.big-score{font-size:40px;color:#4f46e5;margin:20px}
+.current-level{font-size:25px;color:#16a34a;margin:20px}
+.progress-bar{
+width:100%;height:22px;background:#ddd;border-radius:20px;
+overflow:hidden;margin:25px 0 10px
+}
+#progressBar{
+height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#7c3aed);
+transition:.5s
+}
+.reset-btn{
+background:#dc2626;color:white;border:0;padding:12px 18px;
+border-radius:7px;margin:5px
+}
+.reset-btn:hover{background:#b91c1c}
+
+footer{
+text-align:center;background:#111827;color:white;padding:25px 15px;
+margin-top:30px;line-height:1.7
+}
+
+@media(max-width:700px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+nav{justify-content:center}
+nav button{padding:8px 10px;font-size:13px}
+.page{padding:30px 15px}
+.hero{padding:45px 18px}
+.hero h1{font-size:35px}
+.hero h2{font-size:19px}
+.hero p{font-size:16px}
+.features,.steps{grid-template-columns:1fr}
+.quiz-container{padding:20px}
+.lesson-box{padding:18px}
+pre{font-size:13px}
+.mm-subtitle{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚀 CodeLearn Hub</div>
+<nav>
+<button onclick ="window.location.href='index.html'">🤖 Back Main Page</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('lessons')">📚 Lessons</button>
+<button onclick="startQuiz()">🧩 Puzzle</button>
+<button onclick="showPage('progressPage')">🏆 Progress</button>
+</nav>
+</header>
+
+<section id="home" class="page active">
+<div class="home-wrapper">
+
+<div class="hero">
+<div class="hero-icon">💻</div>
+<h1>Learn C++ Programming</h1>
+<h2>Learn • Practice • Play • Level Up</h2>
+<p>
+C++ Programming ကို အခြေခံကနေ တစ်ဆင့်ချင်းလေ့လာပြီး
+Puzzle တွေဖြေကာ XP ရယူပါ။ Beginner အတွက် လွယ်ကူပြီး
+နားလည်ရလွယ်အောင် ပြုလုပ်ထားပါတယ်။
+</p>
+
+<div class="home-badges">
+<span class="badge">📚 Beginner Friendly</span>
+<span class="badge">💻 C++</span>
+<span class="badge">🧩 Practice</span>
+<span class="badge">🏆 XP System</span>
+</div>
+
+<div style="margin-top:30px">
+<button class="main-btn" onclick="showPage('lessons')">📚 Start Learning</button>
+<button class="second-btn" onclick="startQuiz()">🧩 Play Puzzle</button>
+</div>
+</div>
+
+<div class="home-section-title">
+<h2>🚀 What You Can Do</h2>
+<p>CodeLearn Hub နဲ့ Programming ကို လေ့လာ၊ လေ့ကျင့်ပြီး တိုးတက်အောင်လုပ်ပါ။</p>
+</div>
+
+<div class="features">
+
+<div class="feature-card">
+<div>📚</div>
+<h3>Learn</h3>
+<p>C++ ကို Basic ကနေ Intermediate အထိ step by step လေ့လာနိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🧩</div>
+<h3>Practice</h3>
+<p>Programming Puzzle တွေကို ဖြေဆိုပြီး ကိုယ်တိုင် စမ်းသပ်လေ့ကျင့်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🏆</div>
+<h3>Level Up</h3>
+<p>Quiz ဖြေပြီး XP ရယူကာ Beginner ကနေ Expert အထိ တက်နိုင်ပါတယ်။</p>
+</div>
+
+</div>
+
+<div class="home-section-title">
+<h2>🎯 How It Works</h2>
+<p>အောက်ပါအဆင့် ၃ ဆင့်နဲ့ စတင်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="steps">
+
+<div class="step-card">
+<div class="step-number">1</div>
+<h3>📖 Learn</h3>
+<p>Lessons ထဲက C++ အခြေခံတွေကို လေ့လာပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">2</div>
+<h3>🧩 Practice</h3>
+<p>Puzzle တွေဖြေပြီး ကိုယ်သိထားတာတွေကို စမ်းသပ်ပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">3</div>
+<h3>🏆 Level Up</h3>
+<p>XP ရယူပြီး Programming Level ကို မြှင့်တင်ပါ။</p>
+</div>
+
+</div>
+
+<div class="final-lesson">
+<h2>🚀 Start Your Coding Journey</h2>
+<p>Programming ကို ဒီနေ့ကစပြီး လေ့လာလိုက်ပါ။</p>
+<button class="main-btn" onclick="showPage('lessons')">📚 Explore Lessons</button>
+</div>
+
+</div>
+</section>
+
+<section id="lessons" class="page">
+
+<div class="page-title">
+<h1>📚 C++ Learning Center</h1>
+<p>Beginner ကနေ Intermediate အထိ C++ ကို လေ့လာပါ။</p>
+</div>
+
+<h2 class="level-title">🟢 Level 1 - C++ Basics</h2>
+
+<div class="lesson-box">
+<h3>1. What is C++?</h3>
+<p>C++ ဆိုတာ application, game, system software နဲ့ high-performance program တွေ ရေးသားဖို့ အသုံးများတဲ့ programming language တစ်ခုဖြစ်ပါတယ်။</p>
+<pre>C++ = Powerful Programming Language
+C++ = Fast + Flexible + Object Oriented</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+C++ က program တွေကို မြန်မြန်ဆန်ဆန် run နိုင်ပြီး system နဲ့ hardware နီးနီးကပ်ကပ် အလုပ်လုပ်နိုင်တဲ့ language တစ်ခုဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>2. Hello World</h3>
+<p>C++ program တစ်ခုကို စတင်လေ့လာတဲ့အခါ Hello World ကို အရင်ရေးလေ့ရှိပါတယ်။</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World";
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+iostream က input/output အတွက် အသုံးပြုပါတယ်။ main() က program စတင် run မယ့်နေရာဖြစ်ပြီး cout က screen ပေါ်ကို စာထုတ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>3. Variables</h3>
+<pre>int age = 20;
+string name = "Mg Mg";
+double price = 15.5;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Variable ဆိုတာ data တွေကို သိမ်းထားဖို့ အသုံးပြုတဲ့ memory နေရာတစ်ခုလို ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>4. Data Types</h3>
+<pre>int age = 20;
+double price = 15.5;
+char grade = 'A';
+bool student = true;
+string name = "Mg Mg";</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+int က ဂဏန်းပြည့်၊ double က ဒဿမဂဏန်း၊ char က character တစ်လုံး၊ bool က true/false နဲ့ string က စာသားတွေကို သိမ်းပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>5. Constants</h3>
+<pre>const double PI = 3.14159;
+const int DAYS = 7;
+
+cout &lt;&lt; PI;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+const ကို program အတွင်း value ပြောင်းလဲမသွားစေချင်တဲ့ variable တွေအတွက် အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>6. Input</h3>
+<pre>int age;
+
+cout &lt;&lt; "Enter age: ";
+cin &gt;&gt; age;
+
+cout &lt;&lt; age;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+cin ကို user ဆီက keyboard input ရယူဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>7. Output</h3>
+<pre>string name = "Mg Mg";
+int age = 20;
+
+cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+cout &lt;&lt; "Age: " &lt;&lt; age;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+cout က program ရဲ့ output ကို screen ပေါ်မှာ ပြသပေးပါတယ်။ endl က line အသစ်ဆင်းပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>8. Arithmetic Operators</h3>
+<pre>int a = 10;
+int b = 5;
+
+cout &lt;&lt; a + b;
+cout &lt;&lt; a - b;
+cout &lt;&lt; a * b;
+cout &lt;&lt; a / b;
+cout &lt;&lt; a % b;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
++ ပေါင်း၊ - နှုတ်၊ * မြှောက်၊ / စားပြီး % က အကြွင်းကို ရယူပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>9. Comparison Operators</h3>
+<pre>int age = 20;
+
+cout &lt;&lt; (age &gt; 18);
+cout &lt;&lt; (age &lt; 18);
+cout &lt;&lt; (age == 20);
+cout &lt;&lt; (age != 10);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Comparison operators တွေက တန်ဖိုးနှစ်ခုကို နှိုင်းယှဉ်ပြီး true သို့မဟုတ် false ပြန်ပေးပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟡 Level 2 - Control & Functions</h2>
+
+<div class="lesson-box">
+<h3>10. If / Else</h3>
+<pre>int age = 20;
+
+if (age &gt;= 18) {
+    cout &lt;&lt; "Adult";
+} else {
+    cout &lt;&lt; "Child";
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Condition မှန်မမှန် စစ်ပြီး အခြေအနေအလိုက် code မတူတာတွေ run ချင်တဲ့အခါ if / else ကို သုံးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>11. Else If</h3>
+<pre>int mark = 75;
+
+if (mark &gt;= 80) {
+    cout &lt;&lt; "A";
+} else if (mark &gt;= 60) {
+    cout &lt;&lt; "B";
+} else {
+    cout &lt;&lt; "C";
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Condition တစ်ခုထက်ပိုပြီး စစ်ချင်ရင် else if ကို အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>12. Logical Operators</h3>
+<pre>int age = 20;
+bool student = true;
+
+if (age &gt;= 18 &amp;&amp; student == true) {
+    cout &lt;&lt; "Student";
+}</pre>
+<p>&amp;&amp; = AND<br>|| = OR<br>! = NOT</p>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+&amp;&amp; က condition နှစ်ခုလုံးမှန်ရမယ်။ || က တစ်ခုခုမှန်ရင်ရပြီး ! က တန်ဖိုးကို ပြောင်းပြန်လုပ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>13. Switch</h3>
+<pre>int day = 1;
+
+switch (day) {
+    case 1:
+        cout &lt;&lt; "Monday";
+        break;
+    case 2:
+        cout &lt;&lt; "Tuesday";
+        break;
+    default:
+        cout &lt;&lt; "Unknown";
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Value တစ်ခုအပေါ် မူတည်ပြီး case အမျိုးမျိုးထဲက သင့်တော်တဲ့ code ကို ရွေးချင်တဲ့အခါ switch ကို သုံးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>14. For Loop</h3>
+<pre>for (int i = 1; i &lt;= 5; i++) {
+    cout &lt;&lt; i &lt;&lt; endl;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Code တစ်ပိုင်းကို အကြိမ်ကြိမ် ပြန်လုပ်ချင်တဲ့အခါ for loop ကို အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>15. While Loop</h3>
+<pre>int i = 1;
+
+while (i &lt;= 5) {
+    cout &lt;&lt; i &lt;&lt; endl;
+    i++;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Condition မှန်နေသရွေ့ code ကို ထပ်ခါထပ်ခါ run ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>16. Do While Loop</h3>
+<pre>int i = 1;
+
+do {
+    cout &lt;&lt; i &lt;&lt; endl;
+    i++;
+} while (i &lt;= 5);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+do while loop က condition ကို နောက်ဆုံးမှ စစ်တာကြောင့် code block ကို အနည်းဆုံး တစ်ကြိမ် run ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>17. Functions</h3>
+<pre>void hello() {
+    cout &lt;&lt; "Hello World";
+}
+
+int main() {
+    hello();
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Function ဆိုတာ code တွေကို အုပ်စုတစ်ခုအဖြစ် စုစည်းပြီး လိုတဲ့အချိန်မှာ ပြန်ခေါ်သုံးနိုင်အောင် ပြုလုပ်ထားတာဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>18. Function Parameters</h3>
+<pre>void greet(string name) {
+    cout &lt;&lt; "Hello " &lt;&lt; name;
+}
+
+int main() {
+    greet("Mg Mg");
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Parameter ဆိုတာ function ထဲကို အပြင်က data ထည့်ပေးဖို့ အသုံးပြုတဲ့ variable ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔵 Level 3 - Arrays & Strings</h2>
+
+<div class="lesson-box">
+<h3>19. Arrays</h3>
+<pre>string fruits[3] = {
+    "Apple",
+    "Banana",
+    "Orange"
+};
+
+cout &lt;&lt; fruits[0];</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Array ဆိုတာ data အများကြီးကို variable တစ်ခုအောက်မှာ စုစည်းသိမ်းထားနိုင်တဲ့ data structure ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>20. Array Index</h3>
+<pre>int numbers[3] = {
+    10,
+    20,
+    30
+};
+
+cout &lt;&lt; numbers[0];
+cout &lt;&lt; numbers[1];</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+C++ မှာ Array index က 0 ကနေ စပါတယ်။ ဒါကြောင့် numbers[0] က ပထမတန်ဖိုးဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>21. Loop Through Array</h3>
+<pre>int numbers[5] = {
+    10,
+    20,
+    30,
+    40,
+    50
+};
+
+for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; numbers[i] &lt;&lt; endl;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Loop ကို အသုံးပြုပြီး Array ထဲက data တစ်ခုချင်းစီကို ဖတ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>22. Strings</h3>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+string firstName = "Mg";
+string lastName = "Mg";
+
+string fullName = firstName + " " + lastName;
+
+cout &lt;&lt; fullName;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+string ကို စာသားတွေ သိမ်းဖို့ အသုံးပြုပြီး + operator နဲ့ string နှစ်ခုကို ပေါင်းနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>23. String Length</h3>
+<pre>string name = "CodeQuest";
+
+cout &lt;&lt; name.length();</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+length() ကို string ထဲမှာရှိတဲ့ character အရေအတွက်ကို ရယူဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>24. Vector</h3>
+<pre>#include &lt;vector&gt;
+using namespace std;
+
+vector&lt;int&gt; numbers = {
+    10,
+    20,
+    30
+};
+
+cout &lt;&lt; numbers[0];</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+vector က size ပြောင်းလဲနိုင်တဲ့ array တစ်မျိုးလို ဖြစ်ပြီး C++ မှာ data အများကြီးကို သိမ်းဖို့ အသုံးများပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>25. Vector Push Back</h3>
+<pre>#include &lt;vector&gt;
+using namespace std;
+
+vector&lt;string&gt; fruits;
+
+fruits.push_back("Apple");
+fruits.push_back("Banana");
+
+cout &lt;&lt; fruits[1];</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+push_back() က vector ရဲ့ အဆုံးမှာ data အသစ်ထည့်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>26. Functions with Return</h3>
+<pre>int add(int a, int b) {
+    return a + b;
+}
+
+int result = add(10, 20);
+
+cout &lt;&lt; result;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+return ကို function ကနေ result တစ်ခု ပြန်ပေးချင်တဲ့အခါ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟣 Level 4 - Object Oriented Programming</h2>
+
+<div class="lesson-box">
+<h3>27. Classes</h3>
+<pre>class Student {
+public:
+    string name;
+    int age;
+};</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Class ဆိုတာ object တွေဖန်တီးဖို့ blueprint တစ်ခုလို ဖြစ်ပါတယ်။ Data နဲ့ function တွေကို class ထဲမှာ စုစည်းနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>28. Objects</h3>
+<pre>class Student {
+public:
+    string name;
+};
+
+int main() {
+    Student student;
+    student.name = "Mg Mg";
+
+    cout &lt;&lt; student.name;
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Class ကနေ ဖန်တီးထားတဲ့ instance ကို object လို့ ခေါ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>29. Constructors</h3>
+<pre>class Student {
+public:
+    string name;
+
+    Student(string n) {
+        name = n;
+    }
+};
+
+int main() {
+    Student student("Mg Mg");
+    cout &lt;&lt; student.name;
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Constructor က object တစ်ခုဖန်တီးတဲ့အချိန်မှာ အလိုအလျောက် run ပေးတဲ့ special function ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>30. Public & Private</h3>
+<pre>class Student {
+private:
+    int age;
+
+public:
+    void setAge(int a) {
+        age = a;
+    }
+
+    int getAge() {
+        return age;
+    }
+};</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+private data ကို class အပြင်ကနေ တိုက်ရိုက်အသုံးပြုလို့မရဘဲ public function တွေကနေတစ်ဆင့် အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>31. Inheritance</h3>
+<pre>class Animal {
+public:
+    void eat() {
+        cout &lt;&lt; "Eating";
+    }
+};
+
+class Dog : public Animal {
+public:
+    void bark() {
+        cout &lt;&lt; "Barking";
+    }
+};</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Inheritance က class တစ်ခုက အခြား class ရဲ့ properties နဲ့ functions တွေကို ရယူအသုံးပြုနိုင်အောင် ပြုလုပ်ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>32. Encapsulation</h3>
+<pre>class BankAccount {
+private:
+    double balance;
+
+public:
+    void deposit(double amount) {
+        balance += amount;
+    }
+
+    double getBalance() {
+        return balance;
+    }
+};</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Encapsulation ဆိုတာ data နဲ့ methods တွေကို class ထဲမှာ စုစည်းပြီး data ကို တိုက်ရိုက်မထိတွေ့စေဘဲ သတ်မှတ်ထားတဲ့ method တွေကနေ ထိန်းချုပ်အသုံးပြုခြင်းဖြစ်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔴 Level 5 - Useful C++</h2>
+
+<div class="lesson-box">
+<h3>33. Pointers</h3>
+<pre>int number = 10;
+int* pointer = &amp;number;
+
+cout &lt;&lt; *pointer;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Pointer ဆိုတာ variable တစ်ခုရဲ့ memory address ကို သိမ်းထားနိုင်တဲ့ variable ဖြစ်ပါတယ်။ * ကို အသုံးပြုပြီး အဲ့ဒီ address ထဲက value ကို ရယူနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>34. References</h3>
+<pre>int number = 10;
+int&amp; ref = number;
+
+ref = 20;
+
+cout &lt;&lt; number;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Reference ဆိုတာ variable တစ်ခုကို အခြားနာမည်တစ်ခုနဲ့ ရည်ညွှန်းအသုံးပြုနိုင်အောင် ပြုလုပ်ပေးတာဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>35. Structures</h3>
+<pre>struct Student {
+    string name;
+    int age;
+};
+
+Student student;
+
+student.name = "Mg Mg";
+student.age = 20;
+
+cout &lt;&lt; student.name;</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+struct ကို data type မတူတဲ့ data တွေကို အုပ်စုတစ်ခုအဖြစ် စုစည်းသိမ်းထားဖို့ အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>36. Exception Handling</h3>
+<pre>try {
+    int age = -1;
+
+    if (age &lt; 0) {
+        throw "Invalid age";
+    }
+}
+catch (const char* error) {
+    cout &lt;&lt; error;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Exception Handling ကို program run နေစဉ် ဖြစ်လာနိုင်တဲ့ error တွေကို ထိန်းချုပ်ဖို့ အသုံးပြုပါတယ်။ try နဲ့ error ဖြစ်နိုင်တဲ့ code ကို ရေးပြီး catch နဲ့ error ကို ဖမ်းယူနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="final-lesson">
+<h2>🏆 Ready for the Puzzle?</h2>
+<p>Lessons တွေကို လေ့လာပြီးပြီဆိုရင် Programming Puzzle ကိုဖြေပြီး XP ရယူပါ။</p>
+<button class="main-btn" onclick="startQuiz()">🧩 Start Puzzle</button>
+</div>
+
+</section>
+
+<section id="quiz" class="page">
+<div class="quiz-container">
+
+<div class="quiz-top">
+<span>Question <b id="questionNumber">1</b> / <b id="totalQuestions">10</b></span>
+<span>⭐ <b id="quizScore">0</b></span>
+</div>
+
+<h1>🧩 Programming Puzzle</h1>
+
+<div class="question-box">
+<h2 id="question">Question</h2>
+</div>
+
+<div id="answers"></div>
+<p id="result"></p>
+
+<button id="nextButton" class="main-btn" onclick="nextQuestion()" style="display:none">
+Next Question →
+</button>
+
+</div>
+</section>
+
+<section id="progressPage" class="page">
+<div class="progress-container">
+
+<h1>🏆 Your Progress</h1>
+
+<div class="progress-card">
+
+<div class="big-score">⭐ <span id="score">0</span> XP</div>
+
+<div class="current-level">
+Level: <b id="level">Beginner</b>
+</div>
+
+<div class="progress-bar">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText">0 / 100 XP</p>
+
+<button class="main-btn" onclick="startQuiz()">🧩 Earn More XP</button>
+<button class="reset-btn" onclick="resetScore()">Reset Score</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>🚀 <strong>CodeQuest</strong></p>
+<p>Learn • Practice • Play • Level Up</p>
+</footer>
+
+<script>
+function showPage(pageName){
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+let page=document.getElementById(pageName);
+if(page)page.classList.add("active");
+updateProgress();
+window.scrollTo(0,0);
+}
+
+let questions=[
+{
+question:"What is C++ mainly used for?",
+answers:["High-performance programming","Creating documents only","Creating images only","Writing emails"],
+correct:0
+},
+{
+question:"Which function is the starting point of a C++ program?",
+answers:["start()","main()","begin()","run()"],
+correct:1
+},
+{
+question:"Which object is commonly used for output in C++?",
+answers:["cin","cout","print","output"],
+correct:1
+},
+{
+question:"Which object is used for keyboard input?",
+answers:["cin","cout","input","scan"],
+correct:0
+},
+{
+question:"Which keyword creates a constant?",
+answers:["fixed","const","constant","static"],
+correct:1
+},
+{
+question:"Which data type stores whole numbers?",
+answers:["string","double","int","char"],
+correct:2
+},
+{
+question:"Which data type stores true or false?",
+answers:["bool","boolean","logic","bit"],
+correct:0
+},
+{
+question:"What is the result of 10 + 5?",
+answers:["5","15","50","105"],
+correct:1
+},
+{
+question:"Which operator checks equality?",
+answers:["=","==","===","!="],
+correct:1
+},
+{
+question:"Which statement is used for conditions?",
+answers:["if","loop","class","include"],
+correct:0
+},
+{
+question:"Which statement can check multiple conditions?",
+answers:["else if","repeat","switch only","continue"],
+correct:0
+},
+{
+question:"Which operator means AND?",
+answers:["||","&&","!","&"],
+correct:1
+},
+{
+question:"Which statement is useful for multiple cases?",
+answers:["switch","repeat","class","return"],
+correct:0
+},
+{
+question:"Which loop is commonly used when repetitions are known?",
+answers:["if","for","switch","class"],
+correct:1
+},
+{
+question:"Which loop runs while a condition is true?",
+answers:["while","case","class","return"],
+correct:0
+},
+{
+question:"Which loop executes its body at least once?",
+answers:["for","while","do while","switch"],
+correct:2
+},
+{
+question:"What is a function?",
+answers:["Reusable block of code","Only a variable","A data type","A compiler"],
+correct:0
+},
+{
+question:"What is used to pass data into a function?",
+answers:["parameter","operator","class","header"],
+correct:0
+},
+{
+question:"Which data structure stores multiple values of the same type?",
+answers:["array","if","class","switch"],
+correct:0
+},
+{
+question:"What is the first index of an array?",
+answers:["0","1","-1","10"],
+correct:0
+},
+{
+question:"Which method adds an item to a vector?",
+answers:["push_back()","push()","add()","append()"],
+correct:0
+},
+{
+question:"Which type is commonly used for text?",
+answers:["int","string","bool","char only"],
+correct:1
+},
+{
+question:"Which function returns the length of a string?",
+answers:["size() or length()","count()","lengthOf()","textSize()"],
+correct:0
+},
+{
+question:"Which container can dynamically grow?",
+answers:["vector","int","char","bool"],
+correct:0
+},
+{
+question:"What does return do in a function?",
+answers:["Ends the program","Sends a value back","Creates a class","Starts a loop"],
+correct:1
+},
+{
+question:"What is a class?",
+answers:["A blueprint for objects","A loop","A variable","A compiler"],
+correct:0
+},
+{
+question:"What is an object?",
+answers:["An instance of a class","A loop","A header","A keyword"],
+correct:0
+},
+{
+question:"Which special function runs when an object is created?",
+answers:["constructor","destructor only","main","starter"],
+correct:0
+},
+{
+question:"Which access modifier allows members to be accessed from outside?",
+answers:["private","public","hidden","protectedOnly"],
+correct:1
+},
+{
+question:"What is inheritance?",
+answers:["A class receiving features from another class","Deleting a class","Creating a loop","Changing a variable"],
+correct:0
+},
+{
+question:"What is encapsulation?",
+answers:["Keeping data and methods together and controlling access","Running a loop","Creating arrays","Printing output"],
+correct:0
+},
+{
+question:"What does a pointer store?",
+answers:["Memory address","Only text","Only decimal numbers","A class name"],
+correct:0
+},
+{
+question:"Which symbol is used to declare a pointer?",
+answers:["*","&","%","@"],
+correct:0
+},
+{
+question:"Which symbol is used for a reference declaration?",
+answers:["&","*","%","#"],
+correct:0
+},
+{
+question:"What is a struct used for?",
+answers:["Grouping related data","Creating loops only","Printing text only","Compiling code"],
+correct:0
+},
+{
+question:"Which keywords are used for basic exception handling?",
+answers:["try and catch","if and else","for and while","class and object"],
+correct:0
+}
+];
+
+let currentQuestion=0;
+let quizScore=0;
+let quizQuestions=[];
+
+function shuffleArray(array){
+let newArray=[...array];
+
+for(let i=newArray.length-1;i>0;i--){
+let randomIndex=Math.floor(Math.random()*(i+1));
+[newArray[i],newArray[randomIndex]]=[newArray[randomIndex],newArray[i]];
+}
+
+return newArray;
+}
+
+function startQuiz(){
+currentQuestion=0;
+quizScore=0;
+quizQuestions=shuffleArray(questions).slice(0,10);
+document.getElementById("totalQuestions").innerText=quizQuestions.length;
+showPage("quiz");
+loadQuestion();
+}
+
+function loadQuestion(){
+let question=quizQuestions[currentQuestion];
+
+document.getElementById("questionNumber").innerText=currentQuestion+1;
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("question").innerText=question.question;
+document.getElementById("result").innerText="";
+document.getElementById("nextButton").style.display="none";
+
+let answers=document.getElementById("answers");
+answers.innerHTML="";
+
+let shuffledAnswers=question.answers.map((answer,index)=>({
+text:answer,
+originalIndex:index
+}));
+
+shuffleArray(shuffledAnswers).forEach(answerData=>{
+let button=document.createElement("button");
+
+button.innerText=answerData.text;
+button.className="answer";
+
+button.onclick=function(){
+checkAnswer(answerData.originalIndex,button);
+};
+
+answers.appendChild(button);
+});
+}
+
+function checkAnswer(selectedAnswer,selectedButton){
+let question=quizQuestions[currentQuestion];
+let buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(button=>button.disabled=true);
+
+if(selectedAnswer===question.correct){
+
+selectedButton.classList.add("correct");
+quizScore+=20;
+
+document.getElementById("result").innerText="🎉 Correct! +20 XP";
+
+}else{
+
+selectedButton.classList.add("wrong");
+
+buttons.forEach(button=>{
+if(button.innerText===question.answers[question.correct])
+button.classList.add("correct");
+});
+
+document.getElementById("result").innerText="❌ Wrong Answer!";
+}
+
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("nextButton").style.display="inline-block";
+}
+
+function nextQuestion(){
+currentQuestion++;
+
+if(currentQuestion<quizQuestions.length){
+loadQuestion();
+}else{
+finishQuiz();
+}
+}
+
+function finishQuiz(){
+let oldScore=Number(localStorage.getItem("score"))||0;
+let newScore=oldScore+quizScore;
+
+localStorage.setItem("score",newScore);
+
+alert("🎉 Quiz Complete!\n\nYou earned "+quizScore+" XP!");
+
+showPage("progressPage");
+}
+
+function getLevel(score){
+if(score>=800)return"Expert";
+if(score>=500)return"Advanced";
+if(score>=250)return"Intermediate";
+if(score>=100)return"Novice";
+return"Beginner";
+}
+
+function updateProgress(){
+let score=Number(localStorage.getItem("score"))||0;
+let level=getLevel(score);
+
+document.getElementById("score").innerText=score;
+document.getElementById("level").innerText=level;
+
+let progress=score%100;
+
+if(score>=800)progress=100;
+
+document.getElementById("progressBar").style.width=progress+"%";
+document.getElementById("progressText").innerText=progress+" / 100 XP";
+}
+
+function resetScore(){
+if(confirm("Are you sure you want to reset your score?")){
+localStorage.removeItem("score");
+updateProgress();
+alert("Score has been reset!");
+}
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

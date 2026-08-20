@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CodeLearn Hub- Programming Learning</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif; background:linear-gradient(#cccbda,#409b44,#faf9f9);}
+button{font-family:Arial,sans-serif;cursor:pointer}
+
+header{
+background:linear-gradient(135deg,#460298,#41a850);
+color:white;padding:18px 5%;display:flex;
+justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:15px;
+box-shadow:0 3px 15px rgba(79,70,229,.25)
+}
+.logo{font-size:25px;font-weight:bold}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.second-btn{
+border:0;background:white;color:#4f46e5;
+padding:9px 14px;border-radius:7px;font-size:14px;
+transition:.2s
+}
+nav button:hover,.second-btn:hover{background:#eef2ff;transform:translateY(-2px)}
+
+.page{display:none;max-width:1000px;margin:auto;padding:45px 20px;min-height:85vh}
+.page.active{display:block}
+
+.home-wrapper{position:relative;overflow:hidden}
+.home-wrapper:before,.home-wrapper:after{
+content:"";position:absolute;border-radius:50%;z-index:-1
+}
+.home-wrapper:before{
+width:220px;height:220px;background:#ddd6fe;top:20px;left:-120px
+}
+.home-wrapper:after{
+width:180px;height:180px;background:#c7d2fe;right:-100px;top:150px
+}
+
+.hero{
+text-align:center;padding:65px 25px 55px;
+background:linear-gradient(135deg,#848de0,#f1f1fc,#39973e);
+border-radius:20px;margin-bottom:35px;
+box-shadow:0 8px 30px rgba(79,70,229,.1);
+border:1px solid #e0e7ff
+}
+.hero-icon{
+font-size:70px;width:110px;height:110px;display:flex;
+justify-content:center;align-items:center;margin:0 auto 20px;
+background:white;border-radius:25px;
+box-shadow:0 8px 25px rgba(79,70,229,.15)
+}
+.hero h1{font-size:46px;color:#4f46e5;margin-bottom:12px}
+.hero h2{font-size:22px;color:#374151;margin-bottom:20px}
+.hero p{max-width:650px;margin:auto;line-height:1.8;font-size:18px;color:#4b5563}
+
+.home-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.badge{
+background:white;color:#4f46e5;padding:8px 14px;border-radius:30px;
+font-size:14px;border:1px solid #ddd6fe
+}
+
+.main-btn{
+background:#4f46e5;color:white;border:0;padding:12px 20px;
+border-radius:7px;font-size:16px;margin:5px;transition:.2s
+}
+.main-btn:hover{background:#3730a3;transform:translateY(-2px);box-shadow:0 5px 15px rgba(79,70,229,.25)}
+.second-btn{border:2px solid #4f46e5;padding:10px 20px;font-size:16px;margin:5px}
+
+.home-section-title{text-align:center;margin:35px 0 20px}
+.home-section-title h2{color:#4f46e5;margin-bottom:8px}
+.home-section-title p{color:#6b7280}
+
+.features,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{
+background:white;padding:28px 22px;border-radius:12px;text-align:center;
+box-shadow:0 4px 15px #ddd;transition:.2s;border:1px solid #eef2f7
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px #d8dbe3}
+.feature-card div{font-size:42px;margin-bottom:12px}
+.feature-card h3{color:#4f46e5;margin-bottom:10px}
+.feature-card p,.step-card p{line-height:1.6;color:#555}
+
+.steps{gap:18px;margin-top:20px}
+.step-card{
+background:white;padding:22px;border-radius:10px;
+border-left:5px solid #4f46e5;box-shadow:0 3px 10px #ddd
+}
+.step-number{
+display:inline-flex;width:35px;height:35px;align-items:center;
+justify-content:center;background:#4f46e5;color:white;
+border-radius:50%;margin-bottom:10px;font-weight:bold
+}
+.step-card h3{margin-bottom:8px;color:#374151}
+
+.page-title{text-align:center;margin-bottom:35px}
+.page-title h1{color:#4f46e5;margin-bottom:10px}
+.page-title p{line-height:1.6}
+.level-title{margin:40px 0 20px;color:#4f46e5}
+
+.lesson-box{
+background:white;padding:25px;margin:18px 0;border-radius:10px;
+box-shadow:0 3px 10px #ddd
+}
+.lesson-box h3{color:#4f46e5;margin-bottom:12px}
+.lesson-box p{line-height:1.7;margin-bottom:12px}
+.mm-subtitle{
+margin-top:18px;padding:15px 18px;background:#fef3c7;
+color:#78350f;border-left:5px solid #f59e0b;
+border-radius:7px;line-height:1.9;font-size:15px
+}
+.mm-subtitle strong{color:#92400e}
+
+pre{
+background:#111827;color:#00ff88;padding:18px;border-radius:7px;
+overflow-x:auto;line-height:1.6;font-family:Consolas,Monaco,monospace
+}
+
+.final-lesson{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;text-align:center;padding:40px;margin-top:40px;border-radius:12px
+}
+.final-lesson p{margin:15px 0}
+
+.quiz-container{
+background:white;padding:35px;border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.quiz-top{display:flex;justify-content:space-between;margin-bottom:25px;font-size:18px}
+.quiz-container h1{color:#4f46e5;margin-bottom:25px}
+.question-box{background:#eef2ff;padding:25px;border-radius:10px;margin-bottom:20px}
+#question{white-space:pre-line;line-height:1.6}
+.answer{
+display:block;width:100%;padding:15px;margin:10px 0;
+border:2px solid #ddd;background:#f8fafc;color:#222;
+border-radius:8px;text-align:left;font-size:16px;transition:.2s
+}
+.answer:hover{border-color:#4f46e5;transform:translateX(3px)}
+.answer:disabled{cursor:not-allowed}
+.correct{background:#bbf7d0!important;border-color:#16a34a!important;color:#166534!important}
+.wrong{background:#fecaca!important;border-color:#dc2626!important;color:#991b1b!important}
+#result{font-size:18px;font-weight:bold;min-height:25px;margin-top:15px}
+
+.progress-container{text-align:center}
+.progress-container>h1{color:#4f46e5}
+.progress-card{
+max-width:600px;margin:30px auto;padding:40px;background:white;
+border-radius:12px;box-shadow:0 3px 12px #ddd
+}
+.big-score{font-size:40px;color:#4f46e5;margin:20px}
+.current-level{font-size:25px;color:#16a34a;margin:20px}
+.progress-bar{
+width:100%;height:22px;background:#ddd;border-radius:20px;
+overflow:hidden;margin:25px 0 10px
+}
+#progressBar{
+height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#7c3aed);
+transition:.5s
+}
+.reset-btn{
+background:#dc2626;color:white;border:0;padding:12px 18px;
+border-radius:7px;margin:5px
+}
+.reset-btn:hover{background:#b91c1c}
+
+footer{
+text-align:center;background:#111827;color:white;padding:25px 15px;
+margin-top:30px;line-height:1.7
+}
+
+@media(max-width:700px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+nav{justify-content:center}
+nav button{padding:8px 10px;font-size:13px}
+.page{padding:30px 15px}
+.hero{padding:45px 18px}
+.hero h1{font-size:35px}
+.hero h2{font-size:19px}
+.hero p{font-size:16px}
+.features,.steps{grid-template-columns:1fr}
+.quiz-container{padding:20px}
+.lesson-box{padding:18px}
+pre{font-size:13px}
+.mm-subtitle{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚀 CodeLearn Hub</div>
+<nav>
+<button onclick ="window.location.href='index.html'">🤖 Back Main Page</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('lessons')">📚 Lessons</button>
+<button onclick="startQuiz()">🧩 Puzzle</button>
+<button onclick="showPage('progressPage')">🏆 Progress</button>
+</nav>
+</header>
+
+<section id="home" class="page active">
+<div class="home-wrapper">
+
+<div class="hero">
+<div class="hero-icon">💻</div>
+<h1>Learn C Programming</h1>
+<h2>Learn • Practice • Play • Level Up</h2>
+
+<p>
+C Programming ကို အခြေခံကနေ တစ်ဆင့်ချင်းလေ့လာပြီး
+Puzzle တွေဖြေကာ XP ရယူပါ။ Beginner အတွက် လွယ်ကူပြီး
+နားလည်ရလွယ်အောင် ပြုလုပ်ထားပါတယ်။
+</p>
+
+<div class="home-badges">
+<span class="badge">📚 Beginner Friendly</span>
+<span class="badge">💻 C Programming</span>
+<span class="badge">🧩 Practice</span>
+<span class="badge">🏆 XP System</span>
+</div>
+
+<div style="margin-top:30px">
+<button class="main-btn" onclick="showPage('lessons')">📚 Start Learning</button>
+<button class="second-btn" onclick="startQuiz()">🧩 Play Puzzle</button>
+</div>
+</div>
+
+<div class="home-section-title">
+<h2>🚀 What You Can Do</h2>
+<p>CodeLearn Hub နဲ့ Programming ကို လေ့လာ၊ လေ့ကျင့်ပြီး တိုးတက်အောင်လုပ်ပါ။</p>
+</div>
+
+<div class="features">
+
+<div class="feature-card">
+<div>📚</div>
+<h3>Learn</h3>
+<p>C Programming ကို Basic ကနေ Intermediate အထိ step by step လေ့လာနိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🧩</div>
+<h3>Practice</h3>
+<p>Programming Puzzle တွေကို ဖြေဆိုပြီး ကိုယ်တိုင် စမ်းသပ်လေ့ကျင့်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="feature-card">
+<div>🏆</div>
+<h3>Level Up</h3>
+<p>Quiz ဖြေပြီး XP ရယူကာ Beginner ကနေ Expert အထိ တက်နိုင်ပါတယ်။</p>
+</div>
+
+</div>
+
+<div class="home-section-title">
+<h2>🎯 How It Works</h2>
+<p>အောက်ပါအဆင့် ၃ ဆင့်နဲ့ စတင်နိုင်ပါတယ်။</p>
+</div>
+
+<div class="steps">
+
+<div class="step-card">
+<div class="step-number">1</div>
+<h3>📖 Learn</h3>
+<p>Lessons ထဲက C Programming အခြေခံတွေကို လေ့လာပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">2</div>
+<h3>🧩 Practice</h3>
+<p>Puzzle တွေဖြေပြီး ကိုယ်သိထားတာတွေကို စမ်းသပ်ပါ။</p>
+</div>
+
+<div class="step-card">
+<div class="step-number">3</div>
+<h3>🏆 Level Up</h3>
+<p>XP ရယူပြီး Programming Level ကို မြှင့်တင်ပါ။</p>
+</div>
+
+</div>
+
+<div class="final-lesson">
+<h2>🚀 Start Your Coding Journey</h2>
+<p>Programming ကို ဒီနေ့ကစပြီး လေ့လာလိုက်ပါ။</p>
+<button class="main-btn" onclick="showPage('lessons')">📚 Explore Lessons</button>
+</div>
+
+</div>
+</section>
+
+<section id="lessons" class="page">
+
+<div class="page-title">
+<h1>📚 C Programming Learning Center</h1>
+<p>Beginner ကနေ Intermediate အထိ C Programming ကို လေ့လာပါ။</p>
+</div>
+
+<h2 class="level-title">🟢 Level 1 - C Programming Basics</h2>
+
+<div class="lesson-box">
+<h3>1. What is C?</h3>
+<p>C ဆိုတာ system programming နဲ့ application programming တွေမှာ အသုံးများတဲ့ programming language တစ်ခုဖြစ်ပါတယ်။</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello World");
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+C က computer program တွေ ရေးသားဖို့အသုံးပြုတဲ့ programming language ဖြစ်ပါတယ်။ မြန်မြန်ဆန်ဆန် run နိုင်ပြီး system နဲ့ hardware နီးနီးကပ်ကပ် အလုပ်လုပ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>2. Variables</h3>
+<p>Variable ဆိုတာ data တွေကို သိမ်းထားဖို့ အသုံးပြုပါတယ်။</p>
+<pre>int age = 20;
+float price = 10.5;
+char grade = 'A';</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Variable ဆိုတာ value တစ်ခုကို memory ထဲမှာ သိမ်းထားပေးတဲ့ container တစ်ခုလို ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>3. Data Types</h3>
+<pre>int age = 20;
+float price = 12.5;
+double number = 25.55;
+char grade = 'A';</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+C မှာ int က ဂဏန်း၊ float နဲ့ double က decimal number၊ char က character တစ်လုံးကို သိမ်းဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>4. printf()</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello C");
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+printf() ကို screen ပေါ်မှာ စာသားနဲ့ data တွေ ပြဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>5. scanf()</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    scanf("%d", &amp;age);
+    printf("%d", age);
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+scanf() ကို user ဆီက input ရယူဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>6. Arithmetic Operators</h3>
+<pre>int a = 10;
+int b = 5;
+
+printf("%d", a + b);
+printf("%d", a - b);
+printf("%d", a * b);
+printf("%d", a / b);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
++ က ပေါင်း၊ - က နှုတ်၊ * က မြှောက်၊ / က စားဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>7. If / Else</h3>
+<pre>int age = 20;
+
+if (age &gt;= 18) {
+    printf("Adult");
+} else {
+    printf("Child");
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+If / Else ကို condition စစ်ပြီး အခြေအနေအလိုက် code မတူတာတွေ run ချင်တဲ့အခါ သုံးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>8. Else If</h3>
+<pre>int mark = 75;
+
+if (mark &gt;= 80) {
+    printf("A");
+} else if (mark &gt;= 60) {
+    printf("B");
+} else {
+    printf("C");
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Condition တစ်ခုထက်ပိုပြီး စစ်ချင်ရင် else if ကို အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>9. Comparison Operators</h3>
+<pre>int age = 20;
+
+printf("%d", age &gt; 18);
+printf("%d", age &lt; 18);
+printf("%d", age == 20);
+printf("%d", age != 10);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Comparison Operator တွေက value နှစ်ခုကို နှိုင်းယှဉ်ဖို့ သုံးပါတယ်။ == က တူ၊ != က မတူ၊ &gt; က ကြီး၊ &lt; က ငယ်တာကို စစ်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟡 Level 2 - Control & Functions</h2>
+
+<div class="lesson-box">
+<h3>10. Logical Operators</h3>
+<pre>int age = 20;
+int student = 1;
+
+if (age &gt;= 18 &amp;&amp; student == 1) {
+    printf("Student");
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+&amp;&amp; က AND၊ || က OR၊ ! က NOT အတွက် အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>11. Switch</h3>
+<pre>int day = 1;
+
+switch(day) {
+    case 1:
+        printf("Monday");
+        break;
+    case 2:
+        printf("Tuesday");
+        break;
+    default:
+        printf("Unknown");
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Switch ကို value တစ်ခုအပေါ် မူတည်ပြီး case အမျိုးမျိုးထဲက သင့်တော်တဲ့ code ကို ရွေးချယ် run ချင်တဲ့အခါ သုံးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>12. For Loop</h3>
+<pre>for (int i = 1; i &lt;= 5; i++) {
+    printf("%d\n", i);
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+For Loop ကို code တစ်ပိုင်းကို အကြိမ်ကြိမ် ပြန်လုပ်ချင်တဲ့အခါ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>13. While Loop</h3>
+<pre>int i = 1;
+
+while (i &lt;= 5) {
+    printf("%d\n", i);
+    i++;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+While Loop က condition မှန်နေသရွေ့ code ကို ထပ်ခါထပ်ခါ run ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>14. Do While Loop</h3>
+<pre>int i = 1;
+
+do {
+    printf("%d\n", i);
+    i++;
+} while (i &lt;= 5);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Do While Loop က condition မစစ်ခင် code ကို အနည်းဆုံး တစ်ကြိမ် run ပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>15. Functions</h3>
+<pre>void hello() {
+    printf("Hello World");
+}
+
+int main() {
+    hello();
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Function ဆိုတာ code တွေကို အုပ်စုတစ်ခုအဖြစ် စုစည်းထားပြီး လိုတဲ့အချိန်မှာ ပြန်ခေါ်သုံးနိုင်အောင် ပြုလုပ်ထားတာ ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>16. Function Parameters</h3>
+<pre>void greet(char name[]) {
+    printf("Hello %s", name);
+}
+
+int main() {
+    greet("Mg Mg");
+    return 0;
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Parameter ဆိုတာ function ထဲကို အပြင်က data ထည့်ပေးဖို့ အသုံးပြုတဲ့ variable ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔵 Level 3 - Arrays & Pointers</h2>
+
+<div class="lesson-box">
+<h3>17. Arrays</h3>
+<pre>int numbers[3] = {
+    10,
+    20,
+    30
+};
+
+printf("%d", numbers[0]);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Array ဆိုတာ data အများကြီးကို variable တစ်ခုထဲမှာ စုစည်းသိမ်းထားနိုင်တဲ့ data structure ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>18. Array Index</h3>
+<pre>int numbers[] = {
+    10,
+    20,
+    30
+};
+
+printf("%d", numbers[0]);
+printf("%d", numbers[1]);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+C မှာ Array index က 0 ကနေ စပါတယ်။ ဒါကြောင့် numbers[0] က ပထမဆုံး value ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>19. Array Loop</h3>
+<pre>int numbers[] = {
+    10,
+    20,
+    30
+};
+
+for (int i = 0; i &lt; 3; i++) {
+    printf("%d\n", numbers[i]);
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Loop နဲ့ Array ထဲက value တွေကို တစ်ခုချင်းစီ ထုတ်ကြည့်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>20. Strings</h3>
+<pre>char name[] = "Mg Mg";
+
+printf("%s", name);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+C မှာ String ကို char array အနေနဲ့ သိမ်းထားပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>21. Pointers</h3>
+<pre>int number = 10;
+int *ptr = &amp;number;
+
+printf("%d", *ptr);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Pointer ဆိုတာ variable တစ်ခုရဲ့ memory address ကို သိမ်းထားနိုင်တဲ့ variable ဖြစ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>22. Pointer Address</h3>
+<pre>int number = 10;
+int *ptr = &amp;number;
+
+printf("%p", (void*)&amp;number);
+printf("%p", (void*)ptr);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+&amp; operator က variable ရဲ့ memory address ကို ရယူပေးပြီး pointer က အဲဒီ address ကို သိမ်းထားပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🟣 Level 4 - Structures & Memory</h2>
+
+<div class="lesson-box">
+<h3>23. Struct</h3>
+<pre>struct Student {
+    char name[20];
+    int age;
+};</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Struct ကို data type မတူတဲ့ data တွေကို အုပ်စုတစ်ခုအဖြစ် စုစည်းသိမ်းထားဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>24. Struct Object</h3>
+<pre>struct Student {
+    char name[20];
+    int age;
+};
+
+struct Student student = {"Mg Mg", 20};
+
+printf("%s", student.name);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Struct ကို အသုံးပြုပြီး object တစ်ခုဖန်တီးကာ member တွေထဲမှာ data ထည့်သိမ်းနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>25. Typedef</h3>
+<pre>typedef struct {
+    char name[20];
+    int age;
+} Student;
+
+Student student = {"Mg Mg", 20};</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+typedef ကို ရှည်လျားတဲ့ data type name တွေကို လွယ်ကူတဲ့ name အသစ်တစ်ခု ပေးဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>26. Dynamic Memory</h3>
+<pre>#include &lt;stdlib.h&gt;
+
+int *numbers;
+
+numbers = malloc(5 * sizeof(int));
+
+free(numbers);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+malloc() ကို program run နေစဉ် လိုအပ်တဲ့ memory ကို dynamically ရယူဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>27. File Open</h3>
+<pre>#include &lt;stdio.h&gt;
+
+FILE *file;
+
+file = fopen("data.txt", "w");
+
+fclose(file);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+fopen() ကို file တစ်ခုကို ဖွင့်ဖို့ အသုံးပြုပြီး fclose() နဲ့ ပြန်ပိတ်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>28. File Write</h3>
+<pre>#include &lt;stdio.h&gt;
+
+FILE *file;
+
+file = fopen("data.txt", "w");
+
+fprintf(file, "Hello C");
+
+fclose(file);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+fprintf() ကို file ထဲမှာ data ရေးထည့်ဖို့ အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<h2 class="level-title">🔴 Level 5 - Useful C Programming</h2>
+
+<div class="lesson-box">
+<h3>29. File Read</h3>
+<pre>#include &lt;stdio.h&gt;
+
+FILE *file;
+char text[100];
+
+file = fopen("data.txt", "r");
+
+fgets(text, 100, file);
+
+printf("%s", text);
+
+fclose(file);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+File ထဲက စာသားတွေကို ဖတ်ဖို့ fgets() ကို အသုံးပြုနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>30. String Length</h3>
+<pre>#include &lt;string.h&gt;
+
+char name[] = "CodeQuest";
+
+printf("%zu", strlen(name));</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+strlen() က String တစ်ခုရဲ့ character အရေအတွက်ကို ရှာပေးပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>31. String Copy</h3>
+<pre>#include &lt;string.h&gt;
+
+char first[20] = "CodeQuest";
+char second[20];
+
+strcpy(second, first);
+
+printf("%s", second);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+strcpy() ကို String တစ်ခုက data ကို နောက် String တစ်ခုထဲကို copy လုပ်ဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>32. String Compare</h3>
+<pre>#include &lt;string.h&gt;
+
+char a[] = "Hello";
+char b[] = "Hello";
+
+if (strcmp(a, b) == 0) {
+    printf("Same");
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+strcmp() ကို String နှစ်ခု တူမတူ နှိုင်းယှဉ်ဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>33. Math Functions</h3>
+<pre>#include &lt;math.h&gt;
+
+printf("%.2f", sqrt(25));
+printf("%.2f", pow(2, 3));
+printf("%.2f", fabs(-10.5));</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+math.h ထဲမှာ square root၊ power နဲ့ absolute value စတဲ့ mathematical functions တွေ ပါဝင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>34. Random Number</h3>
+<pre>#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+srand(time(NULL));
+
+int number = rand() % 10 + 1;
+
+printf("%d", number);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+rand() ကို random number ထုတ်ဖို့ အသုံးပြုပြီး srand() နဲ့ random sequence ကို seed ပေးနိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>35. Enum</h3>
+<pre>enum Level {
+    BEGINNER,
+    INTERMEDIATE,
+    EXPERT
+};
+
+enum Level level = BEGINNER;
+
+printf("%d", level);</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+enum ကို အမည်ပေးထားတဲ့ constant values အစုလိုက် ဖန်တီးဖို့ အသုံးပြုပါတယ်။
+</p>
+</div>
+
+<div class="lesson-box">
+<h3>36. Error Handling</h3>
+<pre>#include &lt;stdio.h&gt;
+
+FILE *file;
+
+file = fopen("data.txt", "r");
+
+if (file == NULL) {
+    printf("File not found");
+} else {
+    printf("File opened");
+    fclose(file);
+}</pre>
+<p class="mm-subtitle">🇲🇲 <strong>မြန်မာလို ရှင်းပြချက်</strong><br>
+Error ဖြစ်နိုင်တဲ့အခြေအနေတွေကို condition စစ်ပြီး program ကို သင့်တော်တဲ့ပုံစံနဲ့ ဆက်လက်လုပ်ဆောင်နိုင်အောင် ပြုလုပ်နိုင်ပါတယ်။
+</p>
+</div>
+
+<div class="final-lesson">
+<h2>🏆 Ready for the Puzzle?</h2>
+<p>Lessons တွေကို လေ့လာပြီးပြီဆိုရင် Programming Puzzle ကိုဖြေပြီး XP ရယူပါ။</p>
+<button class="main-btn" onclick="startQuiz()">🧩 Start Puzzle</button>
+</div>
+
+</section>
+
+<section id="quiz" class="page">
+<div class="quiz-container">
+
+<div class="quiz-top">
+<span>Question <b id="questionNumber">1</b> / <b id="totalQuestions">10</b></span>
+<span>⭐ <b id="quizScore">0</b></span>
+</div>
+
+<h1>🧩 Programming Puzzle</h1>
+
+<div class="question-box">
+<h2 id="question">Question</h2>
+</div>
+
+<div id="answers"></div>
+<p id="result"></p>
+
+<button id="nextButton" class="main-btn" onclick="nextQuestion()" style="display:none">
+Next Question →
+</button>
+
+</div>
+</section>
+
+<section id="progressPage" class="page">
+<div class="progress-container">
+
+<h1>🏆 Your Progress</h1>
+
+<div class="progress-card">
+
+<div class="big-score">⭐ <span id="score">0</span> XP</div>
+
+<div class="current-level">
+Level: <b id="level">Beginner</b>
+</div>
+
+<div class="progress-bar">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText">0 / 100 XP</p>
+
+<button class="main-btn" onclick="startQuiz()">🧩 Earn More XP</button>
+<button class="reset-btn" onclick="resetScore()">Reset Score</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>🚀 <strong>CodeQuest</strong></p>
+<p>Learn • Practice • Play • Level Up</p>
+</footer>
+
+<script>
+
+function showPage(pageName){
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+let page=document.getElementById(pageName);
+if(page)page.classList.add("active");
+updateProgress();
+window.scrollTo(0,0);
+}
+
+let questions=[
+{
+question:"What is C mainly used for?",
+answers:["System and application programming","Creating documents only","Creating images only","Writing web pages only"],
+correct:0
+},
+{
+question:"Which header is commonly used for printf()?",
+answers:["stdio.h","string.h","math.h","stdlib.h"],
+correct:0
+},
+{
+question:"Which function prints output in C?",
+answers:["printf()","print()","console.log()","write()"],
+correct:0
+},
+{
+question:"Which function gets input from the user?",
+answers:["scanf()","input()","get()","readInput()"],
+correct:0
+},
+{
+question:"Which data type stores an integer?",
+answers:["int","char","float","string"],
+correct:0
+},
+{
+question:"Which data type stores a character?",
+answers:["char","int","string","boolean"],
+correct:0
+},
+{
+question:`What is the output?
+
+int x = 5;
+int y = 3;
+
+printf("%d", x + y);`,
+answers:["2","8","15","53"],
+correct:1
+},
+{
+question:"Which operator means equal to in a condition?",
+answers:["=","==","!=","==="],
+correct:1
+},
+{
+question:"Which operator means NOT equal?",
+answers:["!=","==","=","<="],
+correct:0
+},
+{
+question:"Which loop is commonly used when the number of repetitions is known?",
+answers:["for","if","switch","struct"],
+correct:0
+},
+{
+question:"Which keyword is used to return a value from a function?",
+answers:["return","send","back","value"],
+correct:0
+},
+{
+question:"Which statement is used for multiple cases?",
+answers:["switch","repeat","select","choose"],
+correct:0
+},
+{
+question:"Which one is an array?",
+answers:["int x = 10;","char x = 'A';","int x[] = {10,20,30};","float x = 2.5;"],
+correct:2
+},
+{
+question:"What is the first index of a C array?",
+answers:["0","1","-1","2"],
+correct:0
+},
+{
+question:"Which symbol gets the address of a variable?",
+answers:["&","*","#","@"],
+correct:0
+},
+{
+question:"Which symbol is used to declare a pointer?",
+answers:["*","&","%","$"],
+correct:0
+},
+{
+question:"Which function allocates dynamic memory?",
+answers:["malloc()","memory()","alloc()","new()"],
+correct:0
+},
+{
+question:"Which function releases memory allocated by malloc()?",
+answers:["free()","delete()","remove()","clear()"],
+correct:0
+},
+{
+question:"Which keyword creates a structure?",
+answers:["struct","structure","object","record"],
+correct:0
+},
+{
+question:"Which header contains string functions?",
+answers:["string.h","stdio.h","math.h","time.h"],
+correct:0
+},
+{
+question:"Which function finds the length of a string?",
+answers:["strlen()","length()","strlength()","size()"],
+correct:0
+},
+{
+question:"Which function copies one string to another?",
+answers:["strcpy()","strcopy()","copystr()","stringcopy()"],
+correct:0
+},
+{
+question:"Which function compares two strings?",
+answers:["strcmp()","compare()","strcompare()","equals()"],
+correct:0
+},
+{
+question:"Which header contains math functions?",
+answers:["math.h","stdio.h","string.h","stdlib.h"],
+correct:0
+},
+{
+question:"Which function calculates square root?",
+answers:["sqrt()","square()","root()","squareroot()"],
+correct:0
+},
+{
+question:"Which function generates a random number?",
+answers:["rand()","random()","number()","randomNumber()"],
+correct:0
+},
+{
+question:"Which function sets the random seed?",
+answers:["srand()","seed()","setrand()","randomSeed()"],
+correct:0
+},
+{
+question:"Which function opens a file?",
+answers:["fopen()","openFile()","fileOpen()","open()"],
+correct:0
+},
+{
+question:"Which function closes a file?",
+answers:["fclose()","closeFile()","fileClose()","close()"],
+correct:0
+},
+{
+question:"Which function writes formatted data to a file?",
+answers:["fprintf()","fileprint()","writef()","printFile()"],
+correct:0
+},
+{
+question:"Which function reads a line from a file?",
+answers:["fgets()","readline()","getLine()","fileread()"],
+correct:0
+},
+{
+question:"What does NULL commonly indicate for a file pointer?",
+answers:["File open successfully","File open failed","End of program","A number"],
+correct:1
+},
+{
+question:"Which keyword creates an enumeration?",
+answers:["enum","enumeration","list","choice"],
+correct:0
+},
+{
+question:"Which function can terminate the program normally?",
+answers:["return","stop()","exitProgram()","end()"],
+correct:0
+},
+{
+question:"Which header contains malloc()?",
+answers:["stdlib.h","stdio.h","string.h","math.h"],
+correct:0
+},
+{
+question:"Which value does a successful main function normally return?",
+answers:["0","1","-1","100"],
+correct:0
+}
+];
+
+let currentQuestion=0;
+let quizScore=0;
+let quizQuestions=[];
+
+function shuffleArray(array){
+let newArray=[...array];
+
+for(let i=newArray.length-1;i>0;i--){
+let randomIndex=Math.floor(Math.random()*(i+1));
+[newArray[i],newArray[randomIndex]]=[newArray[randomIndex],newArray[i]];
+}
+
+return newArray;
+}
+
+function startQuiz(){
+currentQuestion=0;
+quizScore=0;
+quizQuestions=shuffleArray(questions).slice(0,10);
+document.getElementById("totalQuestions").innerText=quizQuestions.length;
+showPage("quiz");
+loadQuestion();
+}
+
+function loadQuestion(){
+let question=quizQuestions[currentQuestion];
+
+document.getElementById("questionNumber").innerText=currentQuestion+1;
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("question").innerText=question.question;
+document.getElementById("result").innerText="";
+document.getElementById("nextButton").style.display="none";
+
+let answers=document.getElementById("answers");
+answers.innerHTML="";
+
+let shuffledAnswers=question.answers.map((answer,index)=>({
+text:answer,
+originalIndex:index
+}));
+
+shuffleArray(shuffledAnswers).forEach(answerData=>{
+let button=document.createElement("button");
+
+button.innerText=answerData.text;
+button.className="answer";
+
+button.onclick=function(){
+checkAnswer(answerData.originalIndex,button);
+};
+
+answers.appendChild(button);
+});
+}
+
+function checkAnswer(selectedAnswer,selectedButton){
+let question=quizQuestions[currentQuestion];
+let buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(button=>button.disabled=true);
+
+if(selectedAnswer===question.correct){
+
+selectedButton.classList.add("correct");
+quizScore+=20;
+
+document.getElementById("result").innerText="🎉 Correct! +20 XP";
+
+}else{
+
+selectedButton.classList.add("wrong");
+
+buttons.forEach(button=>{
+if(button.innerText===question.answers[question.correct])
+button.classList.add("correct");
+});
+
+document.getElementById("result").innerText="❌ Wrong Answer!";
+}
+
+document.getElementById("quizScore").innerText=quizScore;
+document.getElementById("nextButton").style.display="inline-block";
+}
+
+function nextQuestion(){
+currentQuestion++;
+
+if(currentQuestion<quizQuestions.length){
+loadQuestion();
+}else{
+finishQuiz();
+}
+}
+
+function finishQuiz(){
+let oldScore=Number(localStorage.getItem("score"))||0;
+let newScore=oldScore+quizScore;
+
+localStorage.setItem("score",newScore);
+
+alert("🎉 Quiz Complete!\n\nYou earned "+quizScore+" XP!");
+
+showPage("progressPage");
+}
+
+function getLevel(score){
+if(score>=800)return"Expert";
+if(score>=500)return"Advanced";
+if(score>=250)return"Intermediate";
+if(score>=100)return"Novice";
+return"Beginner";
+}
+
+function updateProgress(){
+let score=Number(localStorage.getItem("score"))||0;
+let level=getLevel(score);
+
+document.getElementById("score").innerText=score;
+document.getElementById("level").innerText=level;
+
+let progress=score%100;
+
+if(score>=800)progress=100;
+
+document.getElementById("progressBar").style.width=progress+"%";
+document.getElementById("progressText").innerText=progress+" / 100 XP";
+}
+
+function resetScore(){
+if(confirm("Are you sure you want to reset your score?")){
+localStorage.removeItem("score");
+updateProgress();
+alert("Score has been reset!");
+}
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>

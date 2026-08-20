@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeLearn Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(#cccbda,#409b44,#ca8145);
+    color:#222;
+}
+
+header{
+    background:linear-gradient(135deg,#460298,#41a850);
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    box-shadow:0 4px 15px rgba(79,70,229,.25);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:8px;
+}
+
+nav a{
+    border:0;
+    background:whitesmoke;
+    color:#4f46e5;
+    padding:9px 15px;
+    border-radius:7px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.2s;
+}
+
+nav a:hover{
+    background:#eef2ff;
+    transform:translateY(-2px);
+}
+
+.hero{
+    max-width:1100px;
+    margin:40px auto;
+    padding:70px 25px;
+    text-align:center;
+    background:linear-gradient(135deg,#848de0,#f1f1fc,#39973e);
+    border-radius:22px;
+    border:1px solid #e0e7ff;
+    box-shadow:0 8px 30px rgba(79,70,229,.1);
+}
+
+.hero-icon{
+    width:100px;
+    height:100px;
+    margin:auto;
+    margin-bottom:20px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:60px;
+    box-shadow:0 8px 25px rgba(79,70,229,.15);
+}
+
+.hero h1{
+    font-size:45px;
+    color:#4f46e5;
+    margin-bottom:12px;
+}
+
+.hero h2{
+    color:#374151;
+    margin-bottom:18px;
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    color:#555;
+    line-height:1.7;
+}
+
+.main-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:13px 22px;
+    border:0;
+    border-radius:8px;
+    background:#4f46e5;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.main-btn:hover{
+    background:#3730a3;
+    transform:translateY(-2px);
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+.title{
+    text-align:center;
+    margin:30px 0;
+}
+
+.title h2{
+    color:#4f46e5;
+    margin-bottom:8px;
+}
+
+.title p{
+    color:#666;
+}
+
+.languages{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    padding:25px 18px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 4px 15px #ddd;
+    border:1px solid #eef2f7;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 12px 25px #d8dbe3;
+}
+
+.card-icon{
+    font-size:45px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    color:#4f46e5;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#666;
+    font-size:14px;
+    line-height:1.5;
+    min-height:42px;
+}
+
+.learn-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:9px 16px;
+    border:0;
+    border-radius:7px;
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.learn-btn:hover{
+    background:#3730a3;
+}
+
+.quiz-btn{
+    display:block;
+    max-width:600px;
+    margin:40px auto;
+    padding:20px;
+    background:linear-gradient(135deg,#130b87,#ef4444);
+    color:white;
+    text-align:center;
+    text-decoration:none;
+    border-radius:12px;
+    font-size:21px;
+    font-weight:bold;
+    box-shadow:0 6px 20px rgba(239,68,68,.25);
+    transition:.25s;
+}
+
+.quiz-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(239,68,68,.3);
+}
+
+.stats{
+    margin:45px auto;
+    max-width:900px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.stat{
+    background:white;
+    text-align:center;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 15px #ddd;
+}
+
+.stat h2{
+    color:#4f46e5;
+    font-size:30px;
+}
+
+.stat p{
+    color:#666;
+    margin-top:5px;
+}
+
+footer{
+    margin-top:50px;
+    padding:25px;
+    text-align:center;
+    background:#111827;
+    color:white;
+    line-height:1.7;
+}
+
+@media(max-width:800px){
+
+    .languages{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    header{
+        justify-content:center;
+    }
+
+    .logo{
+        width:100%;
+        text-align:center;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .languages{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding:45px 18px;
+    }
+
+    .quiz-btn{
+        font-size:18px;
+        padding:17px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🚀 CodeLearn Hub</div>
+
+<nav>
+
+<a href="formabout.html">🔔 About</a>
+
+<a href="#languages">📚 Learn</a>
+
+<a href="#knowledge">🏆 General Knowledge Puzzle</a>
+</nav>
+
+</header>
+
+
+<section class="hero" id="home">
+
+<div class="hero-icon">💻</div>
+
+<h1>Learn Programming</h1>
+
+<h2>Learn • Practice • Level Up</h2>
+
+<p>
+Programming Language 12 မျိုးကို တစ်နေရာတည်းမှာ
+လွယ်လွယ်ကူကူ လေ့လာနိုင်ပါတယ်။
+</p>
+
+<a href="#languages" class="main-btn">
+🚀 Start Learning
+</a>
+
+</section>
+
+
+<section class="container" id="languages">
+
+<div class="title">
+
+<h2>📚 Choose Your Language</h2>
+
+<p>ကိုယ်လေ့လာချင်တဲ့ Language ကို ရွေးပါ။</p>
+
+</div>
+
+
+<div class="languages">
+
+
+<div class="card">
+
+<div class="card-icon">🐍</div>
+
+<h3>Python</h3>
+
+<p>Easy and powerful programming.</p>
+
+<a href="formpython.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">☕</div>
+
+<h3>Java</h3>
+
+<p>Popular object-oriented language.</p>
+
+<a href="formjava.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">⚡</div>
+
+<h3>JavaScript</h3>
+
+<p>Build interactive websites.</p>
+
+<a href="formjs.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">💠</div>
+
+<h3>C#</h3>
+
+<p>Modern language for apps and games.</p>
+
+<a href="formform.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🔷</div>
+
+<h3>C++</h3>
+
+<p>Fast and powerful programming.</p>
+
+<a href="formc++.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🐘</div>
+
+<h3>PHP</h3>
+
+<p>Build dynamic web applications.</p>
+
+<a href="formphp.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🐹</div>
+
+<h3>Go</h3>
+
+<p>Simple and efficient programming.</p>
+
+<a href="Formgolang.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🦀</div>
+
+<h3>Rust</h3>
+
+<p>Safe and high-performance language.</p>
+
+<a href="formRust.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">©️</div>
+
+<h3>C</h3>
+
+<p>Classic and powerful programming.</p>
+
+<a href="formC.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🟣</div>
+
+<h3>Kotlin</h3>
+
+<p>Modern language for Android apps.</p>
+
+<a href="formkotlin.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🌐</div>
+
+<h3>HTML</h3>
+
+<p>Build the structure of websites.</p>
+
+<a href="formhtml.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🎨</div>
+
+<h3>CSS</h3>
+
+<p>Design beautiful websites.</p>
+
+<a href="formcss.html" class="learn-btn">
+Start Learning
+</a>
+
+</div>
+
+
+</div>
+
+
+<a href="အထွေထွေဗဟုသုတ.html" class="quiz-btn" id="knowledge">
+🧠 အထွေထွေဉာဏ်စမ်းပဟေဠိများ
+</a>
+
+
+<div class="stats">
+
+<div class="stat">
+
+<h2>12</h2>
+
+<p>Languages</p>
+
+</div>
+
+
+<div class="stat">
+
+<h2>400+</h2>
+
+<p>Lessons</p>
+
+</div>
+
+
+<div class="stat">
+
+<h2>∞</h2>
+
+<p>Practice</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>🚀 <strong>CodeLearn Hub</strong></p>
+
+<p>Learn • Practice • Level Up</p>
+
+</footer>
+
+</body>
+</html>
